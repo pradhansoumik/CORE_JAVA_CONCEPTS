@@ -209,16 +209,26 @@ Study this after the Java 8 foundations. For each feature, capture: release, pro
 - [ ] I can describe a practical use case, limitation, or trade-off.
 - [ ] I have noted version-specific behavior where applicable.
 
-## Suggested Notes Layout
+## Common Topic Structure
 
-As each topic is prepared, keep its notes together and easy to navigate. For example:
+Use the same structure for every topic. Keep the topic overview and navigation in `README.md`, the visual explanations and concept notes in `concepts.md`, direct interview questions in `interview-questions.md`, and runnable Java programs in `examples/`. Keep interview scenarios in their own `scenario-based/` directory so you can add a separate record after each interview.
 
 ```text
 01-java-basics/
 	README.md
 	concepts.md
 	examples/
+		01-primitives-and-references/
+			TypesDemo.java
+		02-pass-by-value/
+			PassByValueDemo.java
+		03-string-pool/
+			StringPoolDemo.java
 	interview-questions.md
+	scenario-based/
+		01-code-output-and-string-pool.md
 ```
 
-Do not create all topic files in advance. Start with **01. Java Basics**, finish its checklist, then move to **02. OOP Concepts**.
+Copy the repository-level `templates/SCENARIO_TEMPLATE.md` when adding a scenario. Name each file descriptively and include the interview date/company only when you want to record it. Keep unanswered scenarios as prompts with blank analysis sections; add your approach, trade-offs, follow-up questions, and final outcome after the interview.
+
+Do not create all topic files in advance. Start with **01. Java Basics**, use the shared structure, and add scenario records only where a source or real interview provides a concrete scenario. Then move to **02. OOP Concepts**.
