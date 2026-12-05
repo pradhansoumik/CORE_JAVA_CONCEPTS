@@ -139,9 +139,9 @@ The String Pool is a runtime-managed set of canonical strings. String literals a
 
 ```mermaid
 flowchart TD
-    A[String literal: "java"] --> P[String Pool entry]
-    B[another equal literal] --> P
-    C[new String("java")] --> H[distinct String object]
+    A[String literal java] --> P[String Pool entry]
+    B[Another equal literal] --> P
+    C[Explicitly constructed String] --> H[Separate String object]
 ```
 
 - Compare contents with `equals()`, not `==`.

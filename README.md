@@ -18,18 +18,18 @@ Use **JDK 17** for baseline examples unless a topic explicitly covers a newer re
 
 | Step | Topic | Priority | Status |
 |---|---|---|---|
-| 01 | Java Basics | Core | Not started |
-| 02 | OOP Concepts | Core | Not started |
-| 03 | Exception Handling | Core | Not started |
-| 04 | Generics | Core | Not started |
-| 05 | Java Collections Framework | Core | Not started |
-| 06 | Java 8 Features: Lambdas, Functional Interfaces, Optional, and Streams | Core | Not started |
-| 07 | JVM, Memory Management, and Garbage Collection | Core | Not started |
-| 08 | Multithreading and Concurrency | Senior focus | Not started |
-| 09 | Serialization and Deserialization | Further study | Not started |
-| 10 | Java Reflection API | Further study | Not started |
-| 11 | Java Annotations | Further study | Not started |
-| 12 | Java 11, 17, 21, and 25 Features | Core | Not started |
+| 01 | Java Basics | Core | ✅ Done |
+| 02 | OOP Concepts | Core | [ ] Not started |
+| 03 | Exception Handling | Core | [ ] Not started |
+| 04 | Generics | Core | [ ] Not started |
+| 05 | Java Collections Framework | Core | [ ] Not started |
+| 06 | Java 8 Features: Lambdas, Functional Interfaces, Optional, and Streams | Core | [ ] Not started |
+| 07 | JVM, Memory Management, and Garbage Collection | Core | [ ] Not started |
+| 08 | Multithreading and Concurrency | Senior focus | [ ] Not started |
+| 09 | Serialization and Deserialization | Further study | [ ] Not started |
+| 10 | Java Reflection API | Further study | [ ] Not started |
+| 11 | Java Annotations | Further study | [ ] Not started |
+| 12 | Java 11, 17, 21, and 25 Features | Core | [ ] Not started |
 
 ## Topic Details
 
