@@ -1,13 +1,13 @@
 # 01 — Java Basics
 
-Build a reliable mental model of how Java source becomes executable code, how values and references behave, and how strings and object equality work. These ideas are the foundation for collections, OOP, exceptions, and concurrency.
+Build a reliable mental model of how Java source becomes executable code and how values and references behave. Arrays and String behavior get their own focused treatment in roadmap topic **02 — Arrays & Strings**.
 
 ## Learning Path
 
 1. Java platform: JDK, JVM, bytecode, and execution flow.
-2. Primitive/reference types, variables, arrays, expressions, conversions, wrappers, and varargs.
+2. Primitive/reference types, variables, expressions, conversions, wrappers, and varargs, with only a syntax-level array introduction.
 3. Pass-by-value, including object references.
-4. Strings, immutability, and the String Pool.
+4. Basic object identity and content comparison; continue with arrays and String details in topic 02.
 5. `==`, `equals()`, and the `hashCode()` contract.
 6. Code tracing: types, conversions, evaluation order, and common surprises.
 7. Language modifiers preview: `static`, `final`, access levels, `this`, and `super`.
