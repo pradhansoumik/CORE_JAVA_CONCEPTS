@@ -40,7 +40,7 @@ Use **JDK 17** for baseline examples unless a topic explicitly covers a newer re
 - Primitive types, reference types, variables, scope, initialization, and default values.
 - Operators, control flow, basic array syntax, varargs, and wrapper classes; array behavior and interview scenarios are covered in **02. Arrays & Strings**.
 - Pass-by-value, including what happens when object references are passed to methods.
-- Basic reference identity, `equals`, and `hashCode`; detailed String equality and behavior are covered in **02. Strings and Immutability**.
+- Basic reference identity, `equals`, and `hashCode`; detailed String equality and behavior are covered in **02. Arrays & Strings**.
 - Access modifiers, `static`, `final`, `this`, `super`, and initialization order.
 - Reading code snippets: overload resolution, conversions, evaluation order, and output prediction.
 
