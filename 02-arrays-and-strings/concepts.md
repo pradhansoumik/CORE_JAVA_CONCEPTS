@@ -13,6 +13,44 @@ System.out.println(scores[0]); // 75
 System.out.println(scores.length); // 3
 ```
 
+#### Why do array indexes begin at zero?
+
+Array indexing is **zero-based** because an index represents the **distance or offset** from the start of the array.
+
+```text
+scores[0] → 0 positions from the start → 75
+scores[1] → 1 position from the start  → 82
+scores[2] → 2 positions from the start  → 91
+```
+
+For `int[] scores = {75, 82, 91};`, the array's first element is the starting point:
+
+```mermaid
+flowchart LR
+    A[Start of array] -->|offset 0| B[75: index 0]
+    A -->|offset 1| C[82: index 1]
+    A -->|offset 2| D[91: index 2]
+```
+
+Conceptually, Java can calculate an element's location using:
+
+```text
+location of element = base address + index × size of each element
+```
+
+Therefore:
+
+- Index `0` means add no offset.
+- Index `1` means move past one element.
+- The last valid index is always `length - 1`.
+
+```java
+System.out.println(scores[0]);           // First element
+System.out.println(scores[scores.length - 1]); // Last element
+```
+
+> **Memory cue:** An index is an offset, and the beginning is offset `0`.
+
 ### Why arrays exist
 
 Arrays provide compact, fast indexed storage when the number of elements and their position matter. They have no automatic resizing, insertion, or removal behavior; those operations belong to collections.
