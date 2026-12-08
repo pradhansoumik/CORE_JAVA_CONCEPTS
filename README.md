@@ -19,7 +19,7 @@ Use **JDK 17** for baseline examples unless a topic explicitly covers a newer re
 | Step | Topic | Priority | Status |
 |---|---|---|---|
 | 01 | Java Basics | Core | ✅ Done |
-| 02 | Arrays & Strings | Core | [ ] Not started |
+| 02 | Arrays & Strings | Core | ✅ Done |
 | 03 | OOP Concepts | Core | [ ] Not started |
 | 04 | Exception Handling | Core | [ ] Not started |
 | 05 | Generics | Core | [ ] Not started |
