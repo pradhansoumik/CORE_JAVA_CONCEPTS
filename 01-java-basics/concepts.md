@@ -428,9 +428,9 @@ When a key is inserted or looked up:
 
 ```mermaid
 flowchart TD
-    A[Compute key.hashCode] --> B[Select bucket]
+    A[Compute key hash code] --> B[Select bucket]
     B --> C[Examine candidate keys in bucket]
-    C --> D{candidate == key or candidate.equals(key)?}
+    C --> D{Same identity or equal value}
     D -->|Yes| E[Return existing entry or replace duplicate]
     D -->|No| F[Continue collision comparison]
 ```
