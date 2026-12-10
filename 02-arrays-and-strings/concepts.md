@@ -40,7 +40,7 @@ If Java labeled the first item as `arr[1]` without changing the formula:
 - **`arr[1]`:** $1000 + (1 \times 4) = 1004$; it would skip address `1000` and point to the second item (`20`).
 - **`arr[3]`:** $1000 + (3 \times 4) = 1012$; it would point past the end of the array.
 
-To make `arr[1]` point to the first item, the index would first need to be shifted:
+To make `arr[1]` point to the first item `1000`, the JVM and CPU would have to subtract 1 on every lookup:
 
 $$\text{Address} = \text{Start Address} + ((\text{Index} - 1) \times 4\text{ bytes})$$
 
