@@ -46,7 +46,7 @@ $$\text{Address} = \text{Start Address} + ((\text{Index} - 1) \times 4\text{ byt
 
 #### 3. Why Java Chose 0-Based Over 1-Based
 
-1. **Zero extra math at runtime:** With zero-based indexes, the index is already the offset in the conventional `base + index * element-width` model. A one-based convention using this same model would first shift the index by one. In a loop such as `for (int i = 0; i < arr.length; i++)`, `i` maps directly to the element offset.
+1. **Zero extra math at runtime:** In loops like for `(int i = 0; i < arr.length; i++)`, i is a dynamic variable. Starting at `0` avoids running an extra `i - 1` subtraction on every single iteration and maps directly to CPU hardware addressing `([base + index * 4])`.
 2. **Cleaner 2D array and slice math:** A flattened 2D grid uses `(row * width) + col` instead of `((row - 1) * width) + (col - 1)`. A half-open range such as `Arrays.copyOfRange(arr, 0, 3)` has length `3 - 0 = 3`.
 3. **C/C++ familiarity:** Java was designed for C/C++ programmers, where array indexing (`arr[i]`) conventionally uses zero-based offsets (`*(arr + i)`).
 
