@@ -1,10 +1,7 @@
-public class InheritanceDiamondDemo {
+public class InheritanceExample {
     public static void main(String[] args) {
         Employee employee = new Employee("Asha", 104);
         System.out.println(employee.description());
-
-        MultiFunctionDevice device = new MultiFunctionDevice();
-        System.out.println(device.start());
     }
 
     private static class Person {
@@ -31,25 +28,6 @@ public class InheritanceDiamondDemo {
 
         private String description() {
             return name() + " (" + employeeId + ")";
-        }
-    }
-
-    private interface Printer {
-        default String start() {
-            return "Printer ready";
-        }
-    }
-
-    private interface Scanner {
-        default String start() {
-            return "Scanner ready";
-        }
-    }
-
-    private static final class MultiFunctionDevice implements Printer, Scanner {
-        @Override
-        public String start() {
-            return Printer.super.start() + "; " + Scanner.super.start();
         }
     }
 }
