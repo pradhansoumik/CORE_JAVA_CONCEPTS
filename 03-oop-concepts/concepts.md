@@ -488,20 +488,31 @@ See [InheritanceExample.java](examples/03-inheritance/InheritanceExample.java) f
 
 ## 4. Overloading, Overriding, and Polymorphism
 
-**What:** Overloading uses the same method name with different parameter lists. Overriding replaces an inherited instance method implementation. Polymorphism lets a parent type refer to different child implementations.
+**What:** Polymorphism means one common operation can behave differently depending on the arguments or the actual object. Java commonly demonstrates it in two ways:
 
-**Why:** A notification service can use one `Notification` contract while email and SMS each send in their own way.
+- **Compile-time (static) polymorphism:** method overloading. The compiler selects a method using the declared argument types and parameter list.
+- **Runtime (dynamic) polymorphism:** method overriding. At runtime, Java selects the implementation using the actual object's class.
 
-**How:** The compiler chooses an overload using declared types; at runtime Java dispatches an overridden instance method using the actual object's class.
+**Why:** A notification service can expose one `send` operation while supporting different message forms and delivery methods.
 
 ```java
-Notification message = new EmailNotification();
-message.send(); // Email implementation runs
+sender.send("System alert");
+sender.send("Invoice", "Your invoice is ready"); // Compiler selects by argument list
+
+Notifier notifier = new EmailNotifier();
+notifier.send("Your report is ready"); // Runtime selects EmailNotifier.send()
 ```
 
-Static methods are **hidden**, not overridden. `main()` is static, so a subclass can declare its own `main()` but does not override the parent's `main()`.
+| Overloading | Overriding |
+|---|---|
+| Same method name, different parameter list | Child class provides a new implementation of an inherited instance method |
+| Resolved at compile time | Resolved at runtime using the actual object's class |
+| Return type alone cannot distinguish overloads | Return type must be the same or covariant |
+| Static methods can be overloaded | Static methods are hidden, not overridden |
 
-See [PolymorphismDemo.java](examples/04-polymorphism/PolymorphismDemo.java).
+**Interview follow-up:** `main()` cannot be overridden because it is static. A subclass may declare another `main()` method; that is method hiding, and the invoked static method is selected using the class name or reference type at compile time.
+
+See [CompileTimePolymorphism.java](examples/04-polymorphism/CompileTimePolymorphism.java) for overloading, [RuntimePolymorphism.java](examples/04-polymorphism/RuntimePolymorphism.java) for overriding, and [StaticMethodHiding.java](examples/04-polymorphism/StaticMethodHiding.java) for static method and `main()` hiding.
 
 ## 5. Functional Interfaces and Interface Methods
 
