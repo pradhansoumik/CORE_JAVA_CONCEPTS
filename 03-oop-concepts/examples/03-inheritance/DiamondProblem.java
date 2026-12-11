@@ -1,5 +1,7 @@
-public class DiamondProblem {
-    public static void main(String[] args) {
+public class DiamondProblem
+{
+    public static void main(String[] args)
+    {
         MultiFunctionDevice device = new MultiFunctionDevice();
         System.out.println(device.start());
     }
@@ -16,7 +18,8 @@ public class DiamondProblem {
         }
     }
 
-    private static final class MultiFunctionDevice implements Printer, Scanner {
+    private static final class MultiFunctionDevice implements Printer, Scanner
+    {
         @Override
         public String start() {
             return Printer.super.start() + "; " + Scanner.super.start();

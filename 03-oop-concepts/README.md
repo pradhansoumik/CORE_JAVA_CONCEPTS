@@ -29,10 +29,10 @@ java BankAccountDemo
 ```
 
 - [Encapsulation: bank account](examples/01-encapsulation/BankAccountDemo.java)
-- [Inheritance example: employee and parent constructor](examples/02-inheritance-diamond/InheritanceExample.java)
-- [Diamond problem: conflicting interface default methods](examples/02-inheritance-diamond/DiamondProblem.java)
-- [Overloading, overriding, and polymorphism](examples/03-polymorphism/PolymorphismDemo.java)
-- [Interfaces, lambdas, and Open/Closed Principle](examples/04-open-closed/DiscountDemo.java)
+- [Inheritance example: employee and parent constructor](examples/03-inheritance/InheritanceExample.java)
+- [Diamond problem: conflicting interface default methods](examples/03-inheritance/DiamondProblem.java)
+- [Overloading, overriding, and polymorphism](examples/04-polymorphism/PolymorphismDemo.java)
+- [Interfaces, lambdas, and Open/Closed Principle](examples/06-open-closed/DiscountDemo.java)
 - [Abstraction example: shared employee base](examples/02-abstract-interface/AbstractionExample.java)
 - [Interface example: card and UPI payments](examples/02-abstract-interface/InterfaceExample.java)
 

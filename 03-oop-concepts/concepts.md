@@ -21,7 +21,9 @@ account.withdraw(25);
 
 #### What is abstraction?
 
-**What:** Abstraction hides implementation details and exposes only the operation or contract needed by the caller.
+**What:** 
+* Abstract class defines what an object fundamentally `IS`.
+* Abstraction hides implementation details and exposes only the operation or contract needed by the caller.
 
 Real-life example: Pressing a car's brake pedal is abstraction. The driver uses one action without managing brake fluid, sensors, or brake pads.
 
@@ -136,7 +138,9 @@ Sealed types control inheritance; abstraction provides the public contract.
 
 #### What is an interface?
 
-**What:** An interface is a contract that describes a capability. It usually contains abstract method declarations.
+**What:** 
+* Interface defines what an object `CAN DO`. It is a contract that classes can implement.
+* An interface is a contract that describes a capability. It usually contains abstract method declarations.
 
 ```java
 interface Reportable {
@@ -401,6 +405,9 @@ class OfficeDevice implements Printer, Scanner {
 
 **5. Hybrid inheritance**
 
+> Important: Java does not support hybrid inheritance using classes alone because it does not allow multiple inheritance of classes.
+  However, we can achieve hybrid inheritance using a combination of classes and interfaces.
+
 ```java
 class Document {
 }
@@ -445,7 +452,7 @@ If a class declares no constructor, Java provides a no-argument default construc
 **What:** The diamond problem occurs when a type can receive the same default method from multiple interfaces and Java cannot automatically decide which implementation to use.
 
 ```text
-         Printer
+      Printer/Scanner
         /       \
  start()     start()
         \       /
@@ -477,7 +484,7 @@ class MultiFunctionDevice implements Printer, Scanner {
 
 **How Java solves it:** Java allows multiple interface inheritance, but a conflicting default method must be resolved explicitly in the implementing class. The class can choose one implementation or provide a new combined implementation.
 
-See [InheritanceExample.java](examples/02-inheritance-diamond/InheritanceExample.java) for constructor and class inheritance. See [DiamondProblem.java](examples/02-inheritance-diamond/DiamondProblem.java) for the interface diamond example.
+See [InheritanceExample.java](examples/03-inheritance/InheritanceExample.java) for constructor and class inheritance. See [DiamondProblem.java](examples/03-inheritance/DiamondProblem.java) for the interface diamond example.
 
 ## 4. Overloading, Overriding, and Polymorphism
 
@@ -494,7 +501,7 @@ message.send(); // Email implementation runs
 
 Static methods are **hidden**, not overridden. `main()` is static, so a subclass can declare its own `main()` but does not override the parent's `main()`.
 
-See [PolymorphismDemo.java](examples/03-polymorphism/PolymorphismDemo.java).
+See [PolymorphismDemo.java](examples/04-polymorphism/PolymorphismDemo.java).
 
 ## 5. Functional Interfaces and Interface Methods
 
@@ -510,7 +517,7 @@ interface DiscountPolicy {
 }
 ```
 
-**Real-life example:** Checkout accepts a discount rule; a new promotion can be supplied without rewriting checkout logic. See [DiscountDemo.java](examples/04-open-closed/DiscountDemo.java).
+**Real-life example:** Checkout accepts a discount rule; a new promotion can be supplied without rewriting checkout logic. See [DiscountDemo.java](examples/06-open-closed/DiscountDemo.java).
 
 ## 6. Open/Closed Principle
 
