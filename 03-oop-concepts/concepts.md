@@ -512,7 +512,20 @@ notifier.send("Your report is ready"); // Runtime selects EmailNotifier.send()
 
 **Interview follow-up:** `main()` cannot be overridden because it is static. A subclass may declare another `main()` method; that is method hiding, and the invoked static method is selected using the class name or reference type at compile time.
 
+### Static methods are hidden, not overridden
+
+**Why:** An instance method belongs to an object, so Java can choose its implementation from the object's runtime class. A static method belongs to a class, so Java chooses it at compile time using the declared class or reference type.
+
+In [StaticMethodHiding.java](examples/04-polymorphism/StaticMethodHiding.java), `parentReference` is declared as `Parent` but refers to a `Child` object:
+
+- `parentReference.identify()` calls `Parent.identify()` because the reference type is `Parent`. Calling static methods this way is legal but not recommended; prefer `Parent.identify()`.
+- `parentReference.describe()` calls `Child.describe()` because `describe()` is an overridden instance method and dispatches using the runtime object.
+
+When a child declares a static method with the same signature as its parent, it **hides** the parent method. It does not replace behavior through runtime dispatch. `main()` is static too, so a child `main()` hides rather than overrides the parent's `main()`.
+
 See [CompileTimePolymorphism.java](examples/04-polymorphism/CompileTimePolymorphism.java) for overloading, [ReturnTypeOverloadingScenario.java](../03-oop-concepts/scenario-based/example/ReturnTypeOverloadingScenario.java) for why return type alone cannot overload, [RuntimePolymorphism.java](examples/04-polymorphism/RuntimePolymorphism.java) for overriding, and [StaticMethodHiding.java](examples/04-polymorphism/StaticMethodHiding.java) for static method and `main()` hiding.
+
+> Yes! You can have multiple main() methods with different parameters, but the JVM entry point is the standard public static void main(String[] args) method (or its equivalent String... args signature).
 
 ## 5. Functional Interfaces and Interface Methods
 

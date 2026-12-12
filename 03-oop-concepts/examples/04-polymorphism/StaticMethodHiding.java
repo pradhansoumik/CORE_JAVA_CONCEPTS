@@ -2,7 +2,14 @@ public class StaticMethodHiding
 {
     public static void main(String[] args)
     {
-        Parent.identify();
+        Parent parentReference = new Child();
+
+        //static methods are resolved based on the reference type at compile time, not the actual object type.
+        parentReference.identify(); // Selected from the declared reference type: Parent
+
+        // Not static
+        parentReference.describe(); // Selected from the runtime object: Child
+
         Child.identify();
 
         Parent.main(args);
@@ -16,6 +23,11 @@ public class StaticMethodHiding
             System.out.println("Parent static method");
         }
 
+        protected void describe()
+        {
+            System.out.println("Parent instance method");
+        }
+
         public static void main(String[] args)
         {
             System.out.println("Parent main method");
@@ -27,6 +39,12 @@ public class StaticMethodHiding
         protected static void identify()
         {
             System.out.println("Child static method hides parent method");
+        }
+
+        @Override
+        protected void describe()
+        {
+            System.out.println("Child instance method overrides parent method");
         }
 
         public static void main(String[] args)
