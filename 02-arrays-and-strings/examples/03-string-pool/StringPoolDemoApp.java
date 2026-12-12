@@ -1,4 +1,4 @@
-public class StringPoolDemo {
+public class StringPoolDemoApp {
     public static void main(String[] args) {
         String first = "java";
         String second = "java";

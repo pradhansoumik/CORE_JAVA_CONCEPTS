@@ -512,7 +512,7 @@ notifier.send("Your report is ready"); // Runtime selects EmailNotifier.send()
 
 **Interview follow-up:** `main()` cannot be overridden because it is static. A subclass may declare another `main()` method; that is method hiding, and the invoked static method is selected using the class name or reference type at compile time.
 
-See [CompileTimePolymorphism.java](examples/04-polymorphism/CompileTimePolymorphism.java) for overloading, [RuntimePolymorphism.java](examples/04-polymorphism/RuntimePolymorphism.java) for overriding, and [StaticMethodHiding.java](examples/04-polymorphism/StaticMethodHiding.java) for static method and `main()` hiding.
+See [CompileTimePolymorphism.java](examples/04-polymorphism/CompileTimePolymorphism.java) for overloading, [ReturnTypeOverloadingScenario.java](../03-oop-concepts/scenario-based/example/ReturnTypeOverloadingScenario.java) for why return type alone cannot overload, [RuntimePolymorphism.java](examples/04-polymorphism/RuntimePolymorphism.java) for overriding, and [StaticMethodHiding.java](examples/04-polymorphism/StaticMethodHiding.java) for static method and `main()` hiding.
 
 ## 5. Functional Interfaces and Interface Methods
 

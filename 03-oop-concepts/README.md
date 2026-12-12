@@ -32,6 +32,7 @@ java BankAccountDemo
 - [Inheritance example: employee and parent constructor](examples/03-inheritance/InheritanceExample.java)
 - [Diamond problem: conflicting interface default methods](examples/03-inheritance/DiamondProblem.java)
 - [Compile-time polymorphism: overloading](examples/04-polymorphism/CompileTimePolymorphism.java)
+- [Overloading scenario: return type alone is insufficient](../03-oop-concepts/scenario-based/example/ReturnTypeOverloadingScenario.java)
 - [Runtime polymorphism: overriding](examples/04-polymorphism/RuntimePolymorphism.java)
 - [Static method and `main()` hiding](examples/04-polymorphism/StaticMethodHiding.java)
 - [Interfaces, lambdas, and Open/Closed Principle](examples/06-open-closed/DiscountDemo.java)
