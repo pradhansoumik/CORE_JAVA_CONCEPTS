@@ -1,3 +1,11 @@
+/**
+ * static method → declared type; overridden instance method → actual object type.
+ *
+ * Static methods are hidden, not dynamically dispatched/overridden.
+ *  - The `main()` method is static, so it is also hidden, not overridden.
+ *
+ *   For an overridden instance method, Java uses dynamic method dispatch: at runtime, it calls the implementation belonging to the actual object’s class.
+ */
 public class StaticMethodHiding
 {
     public static void main(String[] args)
@@ -11,6 +19,7 @@ public class StaticMethodHiding
         parentReference.describe(); // Selected from the runtime object: Child
 
         Child.identify();
+        parentReference.main(args);
 
         Parent.main(args);
         Child.main(args);
