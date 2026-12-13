@@ -527,6 +527,8 @@ See [CompileTimePolymorphism.java](examples/04-polymorphism/CompileTimePolymorph
 
 > Yes! You can have multiple main() methods with different parameters, but the JVM entry point is the standard public static void main(String[] args) method (or its equivalent String... args signature).
 
+> "No, the static main() method cannot be overridden in Java. However, a subclass can define a static main() method with the same signature. This is called method hiding, not method overriding."
+
 ## 5. Functional Interfaces and Interface Methods
 
 A functional interface has exactly one abstract method, so it can be implemented with a lambda. It may also have `default` and `static` methods.

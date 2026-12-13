@@ -39,3 +39,57 @@ public class RuntimePolymorphism
         }
     }
 }
+
+/**
+ * Case 1: Instance method → Method Overriding
+
+ * Here:
+     - Both methods are instance methods.
+     - Child provides its own implementation.
+     - Runtime polymorphism takes place.
+
+ * Parent obj = new Child();
+   obj.display(); // output - Child
+
+ */
+class Parent
+{
+    void display()
+    {
+        System.out.println("Parent");
+    }
+}
+
+class Child extends Parent
+{
+    @Override
+    void display()
+    {
+        System.out.println("Child");
+    }
+}
+
+/**
+ * 2. Case 2: Static method → Method Hiding
+
+     Here:
+         - Both methods are static.
+         - Child declares a method with the same signature.
+         - Child's method hides the parent's method.
+         - Runtime polymorphism does not take place.
+
+     Parent obj = new Child();
+     obj.display(); // Output - Parent
+
+ */
+class Parent {
+    static void display() {
+        System.out.println("Parent");
+    }
+}
+
+class Child extends Parent {
+    static void display() {
+        System.out.println("Child");
+    }
+}
