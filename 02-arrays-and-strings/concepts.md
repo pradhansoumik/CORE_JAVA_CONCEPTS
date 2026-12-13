@@ -222,7 +222,7 @@ System.out.println(a == c.intern()); // true
 
 Use `equals()` for content. `==` checks identity. Avoid relying on interned identity unless `intern()` or deliberate pooling is part of the design.
 
-See [String Pool Demo](examples/03-string-pool/StringPoolDemo.java).
+See [String Pool Demo](examples/03-string-pool/StringPoolDemoApp.java).
 
 ## 8. Compile-Time and Runtime Concatenation
 
