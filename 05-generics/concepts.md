@@ -55,18 +55,44 @@ This restriction protects writes. Use a wildcard when the API should accept a fa
 
 ## 4. Wildcards and PECS
 
-### `? extends T`: producer
-A `List<? extends Number>` can safely produce `Number` values, but callers cannot safely add a `Number` because the actual list might be `List<Integer>`.
+**PECS** means **Producer Extends, Consumer Super**.
 
-### `? super T`: consumer
-A `List<? super Integer>` can safely consume `Integer` values. Reading from it produces only `Object`, because the actual list might be `List<Object>` or `List<Number>`.
+### Producer: `? extends T`
 
-**PECS:** use `extends` when a structure produces values for you; use `super` when it consumes values from you.
+Use `extends` when a collection **produces values** for your method to read.
 
 ```java
-static double sum(List<? extends Number> values) { /* read values */ return 0; }
-static void addDefaults(List<? super Integer> values) { values.add(0); }
+static double total(List<? extends Number> values) {
+    double result = 0;
+
+    for (Number value : values) {
+        result += value.doubleValue();
+    }
+
+    return result;
+}
 ```
+
+This method can read from `List<Integer>`, `List<Double>`, or `List<Number>`. It treats every value as a `Number`. However, it cannot safely add a `Number`, because the actual list might be a `List<Integer>`.
+
+### Consumer: `? super T`
+
+Use `super` when a collection **consumes values** that your method wants to add.
+
+```java
+static void addDefaultScore(List<? super Integer> scores) {
+    scores.add(0);
+}
+```
+
+This method can add an `Integer` to `List<Integer>`, `List<Number>`, or `List<Object>`. When reading from the list, Java can guarantee only an `Object`, because the exact list type is unknown.
+
+| Wildcard | Role | Safe operation |
+| --- | --- | --- |
+| `? extends T` | Producer | Read `T` values |
+| `? super T` | Consumer | Add `T` values |
+
+**Memory rule:** reading from a generic structure uses `extends`; adding to one uses `super`.
 
 An unbounded `?` means the exact type is unknown. It is useful when only operations valid for every type are needed, such as `size()` or `clear()`.
 

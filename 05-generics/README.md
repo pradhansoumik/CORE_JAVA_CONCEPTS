@@ -19,13 +19,6 @@ Learn how Java expresses reusable, type-safe APIs and how compile-time type info
 - [Scenario-based questions](scenario-based/)
 - [Scenario template](../templates/SCENARIO_TEMPLATE.md)
 
-## Reference Sources
-
-This topic is prepared by cross-checking all three Core Java references:
-
-1. The roadmap in `CORE_JAVA_CONCEPTS/README.md` defines the technical scope and interview checks.
-2. `JAVA_INTERVIEW_PREP_HUB/interview-questions/2025/Interview_Questions_Topic_Wise.txt` contributes: Generics — advantages and enhancements in newer Java versions (Mastercard).
-3. `JAVA_NOTES/Core Java Interview Questions.java` contains no separate Generics entry; that absence is recorded rather than treated as an invented source question.
 
 ## Runnable Examples
 

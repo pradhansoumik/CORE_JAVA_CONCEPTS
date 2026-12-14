@@ -1,8 +1,10 @@
 import java.util.ArrayList;
 import java.util.List;
 
-public class WildcardsPecsDemo {
-    public static void main(String[] args) {
+public class WildcardsPecsDemo
+{
+    public static void main(String[] args)
+    {
         List<Integer> scores = new ArrayList<>(List.of(80, 90));
         addDefaultScore(scores);
         System.out.println(sum(scores));
@@ -12,7 +14,8 @@ public class WildcardsPecsDemo {
         System.out.println(numbers);
     }
 
-    private static double sum(List<? extends Number> values) {
+    private static double sum(List<? extends Number> values)
+    {
         double total = 0;
         for (Number value : values) {
             total += value.doubleValue();
@@ -20,7 +23,8 @@ public class WildcardsPecsDemo {
         return total;
     }
 
-    private static void addDefaultScore(List<? super Integer> values) {
+    private static void addDefaultScore(List<? super Integer> values)
+    {
         values.add(0);
     }
 }
