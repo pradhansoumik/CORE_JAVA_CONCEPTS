@@ -25,12 +25,39 @@ Iterable
 └── Collection
     ├── List   -> ordered, duplicates allowed
     ├── Set    -> no duplicate elements
-    └── Queue  -> elements waiting for processing
+    └── Queue  -> head-first processing
 
 Map           -> key-value associations; keys are unique
 ```
 
 The contracts matter more than the implementation names. For example, a `Set` decides uniqueness using equality semantics, while a `List` preserves position and may contain duplicates.
+
+### `List.of()` vs `Arrays.asList()`
+
+These factories look similar, but they have different mutation rules:
+
+```java
+List<String> fixed = Arrays.asList("A", "B", "C");
+fixed.set(1, "X");       // Allowed: updates the backing array.
+// fixed.add("D");       // UnsupportedOperationException: fixed size.
+
+List<String> immutable = List.of("A", "B", "C");
+// immutable.set(1, "X"); // UnsupportedOperationException.
+// immutable.add("D");   // UnsupportedOperationException.
+```
+
+Use `Arrays.asList()` when values need updates but resizing is unnecessary. Use `List.of()` for immutable, fixed data, with `null` values also prohibited.
+
+### PriorityQueue
+
+A `PriorityQueue` is not FIFO. It orders elements by natural order or a `Comparator`, and `poll()` returns the highest-priority element according to that ordering.
+
+```text
+insert order: high-level tasks may leave by priority, not arrival order
+poll(): next highest-priority element
+```
+
+Typical uses include task scheduling, Dijkstra/A* pathfinding, urgent order fulfillment, fraud alerts, stock orders, and game event scheduling.
 
 ## 3. HashMap: The Mental Model
 
@@ -43,11 +70,18 @@ key -> hash -> bucket index -> compare keys -> value
 
 ### How lookup works
 
-1. Calculate the key hash and spread high bits into lower bits.
-2. Compute the bucket index. With a power-of-two table, the conceptual operation is `(capacity - 1) & hash`.
-3. Check the first entry in that bucket.
-4. Compare the hash and then use `equals()` to find the matching key.
-5. Return the value or report that the key is absent.
+1. The hash code is computed and additional bit mixing spreads hash values.
+2. The bucket index is calculated from the mixed hash.
+3. The first entry in that bucket is checked.
+4. The stored hash and `equals()` determine whether the key is the same.
+5. The value is returned, or the key is reported as absent.
+
+```text
+put(key, value)
+key.hashCode() -> hash mixing -> bucket -> equals() -> replace or add
+```
+
+Putting a duplicate key replaces the existing value instead of storing a second entry. `HashMap` allows one null key; it is placed in bucket `0`. `HashMap` also allows multiple null values.
 
 Average `get` and `put` are $O(1)$ when hashes are distributed well. They are not guaranteed constant time in every situation.
 
@@ -116,13 +150,34 @@ This gives average $O(1)$ lookup and update, but the cache is not automatically 
 
 ## 6. TreeMap and Comparators
 
-`TreeMap` keeps keys sorted using natural ordering or a supplied `Comparator`. Lookup, insertion, and removal are typically $O(\log n)$.
+`TreeMap` keeps keys sorted using natural ordering or a supplied `Comparator`. Internally, it is a Red-Black Tree: a balanced binary search tree whose nodes contain keys, values, left/right/parent references, and a red or black color.
+
+```text
+sorted key set
+       -> Red-Black Tree
+       -> get/put/remove in O(log n)
+       -> in-order traversal produces sorted iteration
+```
+
+A `PriorityQueue` uses heap-based priority ordering rather than maintaining a sorted iteration order. A `TreeMap` is suitable when sorted lookup, range views, floor/ceiling operations, or sorted key iteration are needed.
 
 The comparator must be consistent with the intended key identity. If it returns `0` for two keys, the map treats them as the same key even if `equals()` says otherwise.
 
-`Comparable` puts the natural ordering on the type. `Comparator` supplies an ordering externally and allows multiple sorting strategies.
+`Comparable` puts natural ordering inside a class through `compareTo()`. `Comparator` supplies custom ordering externally through `compare()`, so one class can be sorted by name, age, salary, or another field in different situations.
 
 ## 7. Concurrent Collections
+
+### ArrayList versus CopyOnWriteArrayList
+
+`ArrayList` uses a resizable backing array. It is fast for indexed access and ordinary single-threaded work, but not thread-safe for concurrent structural changes. Its fail-fast iterator tracks structural modifications and throws `ConcurrentModificationException` when the collection changes outside the iterator's safe remove operation.
+
+`CopyOnWriteArrayList` is a thread-safe list for read-heavy, write-rare workloads:
+
+- Every add, set, or remove copies the backing array.
+- The write is therefore expensive; it is not ideal for frequent updates.
+- Iterators read a snapshot and continue without `ConcurrentModificationException`.
+
+The snapshot is not a guarantee that an iteration sees every later update. It guarantees that one iteration uses a stable view of the array captured when the iterator was created.
 
 ### `HashMap`
 Not thread-safe. Concurrent structural updates require external coordination.
@@ -155,3 +210,7 @@ Typical complexity:
 | `LinkedHashMap` | average $O(1)$ | average $O(1)$ | average $O(1)$ | insertion/access |
 
 Always include memory overhead, ordering, mutation patterns, and thread-safety requirements in an interview comparison.
+
+---
+
+_This concept guide is based on original content by Ben Evans, Martijn Verburg, and other authors of "The Well-Grounded Java Developer" (Manning Publications)._

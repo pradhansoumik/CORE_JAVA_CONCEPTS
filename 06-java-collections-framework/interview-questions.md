@@ -65,3 +65,26 @@
 - Trace a `HashMap` lookup when two keys land in the same bucket.
 - Explain why a student lookup is different from filtering every student in an `ArrayList`.
 - Trace which entry an access-order LRU cache evicts.
+
+## HashMap Details
+
+- Why does `HashMap` allow one null key but `Hashtable` and `ConcurrentHashMap` do not allow null keys or values?
+- Why does `put()` replace the value when the new key is equal to an existing key?
+- What is the difference between `key.hashCode()` and `HashMap`'s internal mixed hash?
+- How does rehashing redistribute entries, and why can resizing be expensive?
+- What are treeification and untreeification thresholds, and can they vary by JDK implementation?
+
+## List and Queue Choices
+
+- Compare `Arrays.asList()` and `List.of()`.
+- Why is `ArrayList` fail-fast while `CopyOnWriteArrayList` uses snapshots?
+- Why is `CopyOnWriteArrayList` suitable for read-heavy, write-rare workloads?
+- What is the difference between a FIFO `Queue` and a `PriorityQueue`?
+- Give real-world uses for a `PriorityQueue`.
+
+## TreeMap and Sorting
+
+- Why is `TreeMap` implemented with a Red-Black Tree?
+- Explain natural ordering with `Comparable` and custom ordering with `Comparator`.
+- How does a `Comparator` differ from `Comparable` for multiple sorting requirements?
+- Why can a comparator returning `0` make two objects have the same map key?

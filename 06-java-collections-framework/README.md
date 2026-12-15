@@ -22,11 +22,12 @@ Java Collections is a major interview topic. Focus on choosing the right structu
 
 ## Reference Sources
 
-This topic is prepared by cross-checking all three Core Java references:
+This topic is prepared by cross-checking the roadmap and interview sources, plus the local Collection Framework study folder:
 
 1. The roadmap in `CORE_JAVA_CONCEPTS/README.md` defines the collection scope and interview checks.
 2. `JAVA_INTERVIEW_PREP_HUB/interview-questions/2025/Interview_Questions_Topic_Wise.txt` contributes company-tagged questions on `Hashtable` vs `ConcurrentHashMap` (Infosys), `HashMap` and `ConcurrentHashMap` internals (Principal Global Services), unique values using a `Set` (ZeMoSo Labs), student filtering (SailPoint), and sorting with `Comparator` (JPMC).
 3. `JAVA_NOTES/Core Java Interview Questions.java` contributes comparisons involving `HashMap`, `ConcurrentHashMap`, and `Hashtable`, equality and hashing, concurrent collection internals, `Comparable` vs `Comparator`, `HashMap` performance, map sorting, and collection thread safety.
+4. `JAVA_NOTES/Collection Framework/` contributes detailed local notes on HashMap internals, the equals/hashCode contract, LinkedHashMap access order, ArrayList vs CopyOnWriteArrayList, List factories, TreeMap internals, PriorityQueue use cases, and Comparable/Comparator behavior.
 
 ## Runnable Examples
 
@@ -42,6 +43,8 @@ java HashMapInternalsDemo
 - [LinkedHashMap LRU cache](examples/03-linkedhashmap-lru/LinkedHashMapLruCacheDemo.java)
 - [Concurrent collections](examples/04-concurrent-collections/ConcurrentCollectionsDemo.java)
 - [Collection choice and ordering](examples/05-choice-and-ordering/CollectionChoiceDemo.java)
+- [List.of vs Arrays.asList](examples/06-list-factories/ListFactoriesDemo.java)
+- [PriorityQueue ordering](examples/07-priority-queue/PriorityQueueDemo.java)
 
 ## Interview Focus
 
