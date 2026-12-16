@@ -43,13 +43,11 @@ Its iterator is snapshot-based: later writes do not alter the array being traver
 
 Choose it for read-heavy, write-rare workloads. Writes are $O(n)$ and copy the backing array, so it is a poor fit for frequent updates or very large lists with write activity.
 
----
-
 ## Important Notes
 
-## `Arrays.asList()` vs `List.of()`
+### `Arrays.asList()` vs `List.of()`
 
-### `Arrays.asList()`
+#### `Arrays.asList()`
 
 `Arrays.asList(...)` creates a fixed-size list backed by an array.
 
@@ -63,7 +61,7 @@ list1.set(1, "X"); // Allowed: [A, X, C]
 - `set()` is allowed because it updates the backing array.
 - `add()` and `remove()` are not supported because the list size is fixed.
 
-### `List.of()`
+#### `List.of()`
 
 `List.of(...)` is immutable and was introduced in Java 9.
 
@@ -79,9 +77,9 @@ List<String> list2 = List.of("A", "B", "C");
 
 **Key takeaway:** use `Arrays.asList()` when you need updates but don’t need resizing, and `List.of()` when you want immutability, fixed, null-free and safety.
 
-## Supplied Reference: ArrayList vs CopyOnWriteArrayList
+### ArrayList vs CopyOnWriteArrayList
 
-### ArrayList
+#### ArrayList
 
 - Resizable array implementation of `List`.
 - Fast reads and writes for normal use.
@@ -92,7 +90,7 @@ List<String> list2 = List.of("A", "B", "C");
 - Its iterator is fail-fast and tracks `modCount`.
 - Structural modification during iteration can throw `ConcurrentModificationException`.
 
-### CopyOnWriteArrayList
+#### CopyOnWriteArrayList
 
 - Thread-safe variant of `ArrayList` in `java.util.concurrent`.
 - Every write creates a new copy of the underlying array.
