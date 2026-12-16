@@ -1,216 +1,207 @@
-# Java Collections Framework — Concept Guide
+# Java Collections Framework — Concepts
 
-## 1. Start With the Requirement
+Use this guide to understand **what** each structure is, **why** you might choose it, and **how** it fits a real requirement. Detailed implementation flows are split into individual notes in [Internal Working](internal-working/README.md).
 
-Choose a collection from the operation the application needs, not from habit.
-
-| Need | Common choice | Main reason |
-| --- | --- | --- |
-| Indexed access and iteration | `ArrayList` | Fast `get(index)` and good locality |
-| Frequent middle insertion with a known node | `LinkedList` | Links can be changed directly, but traversal is costly |
-| Unique values | `HashSet` | Hash-based membership and no duplicates |
-| Unique values with insertion order | `LinkedHashSet` | Hash lookup plus linked order |
-| Sorted unique values | `TreeSet` | Tree-based ordering |
-| Key-value lookup | `HashMap` | Fast average lookup |
-| Key-value lookup with order | `LinkedHashMap` | Hash lookup plus insertion/access order |
-| Sorted key-value lookup | `TreeMap` | Keys maintained by natural order or comparator |
-| FIFO/LIFO work | `ArrayDeque` | Efficient queue and stack operations |
-
-## 2. Collection Hierarchy
-
-`Iterable` supports iteration. `Collection` adds common element operations and has the main `List`, `Set`, and `Queue` families below it. `Map` is separate because it stores key-value associations rather than individual elements.
-
-```text
-Iterable
-└── Collection
-    ├── List   -> ordered, duplicates allowed
-    ├── Set    -> no duplicate elements
-    └── Queue  -> head-first processing
-
-Map           -> key-value associations; keys are unique
-```
-
-The contracts matter more than the implementation names. For example, a `Set` decides uniqueness using equality semantics, while a `List` preserves position and may contain duplicates.
-
-### `List.of()` vs `Arrays.asList()`
-
-These factories look similar, but they have different mutation rules:
-
-```java
-List<String> fixed = Arrays.asList("A", "B", "C");
-fixed.set(1, "X");       // Allowed: updates the backing array.
-// fixed.add("D");       // UnsupportedOperationException: fixed size.
-
-List<String> immutable = List.of("A", "B", "C");
-// immutable.set(1, "X"); // UnsupportedOperationException.
-// immutable.add("D");   // UnsupportedOperationException.
-```
-
-Use `Arrays.asList()` when values need updates but resizing is unnecessary. Use `List.of()` for immutable, fixed data, with `null` values also prohibited.
-
-### PriorityQueue
-
-A `PriorityQueue` is not FIFO. It orders elements by natural order or a `Comparator`, and `poll()` returns the highest-priority element according to that ordering.
-
-```text
-insert order: high-level tasks may leave by priority, not arrival order
-poll(): next highest-priority element
-```
-
-Typical uses include task scheduling, Dijkstra/A* pathfinding, urgent order fulfillment, fraud alerts, stock orders, and game event scheduling.
-
-## 3. HashMap: The Mental Model
+## 1. List
 
 ### What
-A `HashMap<K, V>` stores entries in an array of buckets. A key's hash helps choose a bucket; equality identifies the exact key inside that bucket.
+A `List` is an ordered collection that allows duplicates and gives elements an index.
 
-```text
-key -> hash -> bucket index -> compare keys -> value
-```
+### Why
+Choose it when position matters, values may repeat, or you need to access an element by index.
 
-### How lookup works
+### How to choose
 
-1. The hash code is computed and additional bit mixing spreads hash values.
-2. The bucket index is calculated from the mixed hash.
-3. The first entry in that bucket is checked.
-4. The stored hash and `equals()` determine whether the key is the same.
-5. The value is returned, or the key is reported as absent.
+- **`ArrayList`**: default choice for most lists; fast indexed reads and iteration, slower insertion/removal in the middle.
+- **`LinkedList`**: supports efficient changes at a known node, but finding that node still requires traversal. It is rarely a better general-purpose list.
+- **`CopyOnWriteArrayList`**: thread-safe and suited to many readers with rare writes; writes copy the array and are expensive.
 
-```text
-put(key, value)
-key.hashCode() -> hash mixing -> bucket -> equals() -> replace or add
-```
-
-Putting a duplicate key replaces the existing value instead of storing a second entry. `HashMap` allows one null key; it is placed in bucket `0`. `HashMap` also allows multiple null values.
-
-Average `get` and `put` are $O(1)$ when hashes are distributed well. They are not guaranteed constant time in every situation.
-
-### Collisions
-Different keys can map to the same bucket. In modern OpenJDK implementations, a bucket starts as a linked chain and can be transformed into a balanced tree when collisions become large enough and the table is sufficiently large.
-
-Important JDK 8+ implementation thresholds often discussed in interviews are:
-
-- Load factor: `0.75` by default.
-- Treeification threshold: `8` entries in one bin.
-- Untreeification threshold: `6` entries.
-- Minimum table capacity for treeification: `64`; otherwise resizing is preferred.
-
-These are implementation details, not the general `Map` contract. The exact implementation can vary by Java release.
-
-### Resizing
-When the number of entries crosses `capacity * loadFactor`, the table grows, usually doubling. Entries are redistributed into the new table. Resizing costs work and temporarily uses more memory, so a sensible initial capacity can reduce repeated growth when the data size is known.
-
-### Key equality contract
-If two keys are logically equal, they must return the same `hashCode()`:
-
-```text
-key equality -> same hash code -> same lookup path
-```
-
-Overriding `equals()` without `hashCode()` can make a logically equal key fail to find an existing map entry. Mutable keys are dangerous: changing fields used by `equals()` or `hashCode()` after insertion can make the entry difficult to find.
-
-## 4. HashSet: Uniqueness Through HashMap
-
-`HashSet` is backed by a hash table conceptually similar to a `HashMap`. Each set element is stored as a key, with an internal dummy value.
-
-When adding an element:
-
-1. The hash chooses a bucket.
-2. Existing elements in that bucket are compared.
-3. An equal element is rejected as a duplicate.
-4. Otherwise, the new element is stored.
-
-Therefore, custom objects in a `HashSet` need a correct and stable `equals()`/`hashCode()` contract. `HashSet` does not promise insertion order; use `LinkedHashSet` when order matters.
-
-## 5. LinkedHashMap and LRU Cache
-
-`LinkedHashMap` combines hash-table lookup with a doubly linked list connecting entries.
-
-- Insertion-order mode remembers insertion order.
-- Access-order mode moves an accessed entry to the end.
-
-An LRU cache treats the front as least recently used and the end as most recently used:
-
-```text
-least recently used <-> ... <-> most recently used
-```
-
-A small cache can use `removeEldestEntry`:
+### Real-life example
+A playlist preserves song order and may contain the same song more than once. Use an `ArrayList` for ordinary playlist operations; consider `CopyOnWriteArrayList` for a shared list read frequently and changed rarely.
 
 ```java
-new LinkedHashMap<K, V>(16, 0.75f, true) {
-    @Override
-    protected boolean removeEldestEntry(Map.Entry<K, V> eldest) {
-        return size() > maximumSize;
-    }
-};
+List<String> playlist = new ArrayList<>();
+playlist.add("Opening track");
+playlist.add("Favorite track");
+playlist.add("Favorite track"); // duplicates are allowed
+System.out.println(playlist.get(1));
 ```
 
-This gives average $O(1)$ lookup and update, but the cache is not automatically thread-safe. Concurrent access requires external coordination or a design with suitable concurrency guarantees.
+**Related interview point:** `Arrays.asList()` creates a fixed-size, array-backed list: `set()` works, but adding/removing does not. `List.of()` creates an unmodifiable list and rejects `null`. See [ListFactoriesDemo.java](examples/06-list-factories/ListFactoriesDemo.java).
 
-## 6. TreeMap and Comparators
+**Internal-working redirect:** `ArrayList`, fail-fast iteration, and `CopyOnWriteArrayList` snapshots are explained in [List implementations](internal-working/05-list-implementations.md) and [Iterators](internal-working/08-iterators-and-fail-fast.md).
 
-`TreeMap` keeps keys sorted using natural ordering or a supplied `Comparator`. Internally, it is a Red-Black Tree: a balanced binary search tree whose nodes contain keys, values, left/right/parent references, and a red or black color.
+## 2. Map
+
+### What
+A `Map<K, V>` stores key-value pairs. Keys are unique; values can repeat.
+
+### Why
+Choose it when you need to find a value by a meaningful key rather than scan every element.
+
+### How to choose
+
+- **`HashMap`**: general-purpose key lookup; no iteration-order guarantee.
+- **`LinkedHashMap`**: preserves insertion or access order.
+- **`TreeMap`**: keeps keys sorted; useful for range and ordered-key operations.
+- **`ConcurrentHashMap`**: supports concurrent access and atomic map operations.
+
+### Real-life example
+A student directory maps student IDs to student records. Looking up one ID is direct, while searching an `ArrayList` may require checking every student.
+
+```java
+Map<Integer, String> studentsById = new HashMap<>();
+studentsById.put(1042, "Samira");
+System.out.println(studentsById.get(1042));
+```
+
+**Interview focus:** `HashMap` internals, `ConcurrentHashMap` concurrency, and `LinkedHashMap` LRU cache behavior are major topics. Start with [HashMap flow](internal-working/01-hashmap-flow.md), [ConcurrentHashMap](internal-working/04-concurrenthashmap.md), and [LinkedHashMap and LRU cache](internal-working/03-linkedhashmap-lru.md).
+
+## 3. Set
+
+### What
+A `Set` stores unique elements; adding an element considered equal to one already present does not create a duplicate.
+
+### Why
+Choose it to enforce uniqueness or quickly test membership.
+
+### How to choose
+
+- **`HashSet`**: uniqueness and membership checks; no order guarantee.
+- **`LinkedHashSet`**: uniqueness while preserving insertion order.
+- **`TreeSet`**: uniqueness with sorted iteration.
+
+### Real-life example
+A registration system can keep a set of email addresses to prevent duplicate sign-ups. If the email value is represented by a custom object, define consistent `equals()` and `hashCode()` behavior.
+
+```java
+Set<String> registeredEmails = new HashSet<>();
+registeredEmails.add("samira@example.com");
+registeredEmails.add("samira@example.com");
+System.out.println(registeredEmails.size()); // 1
+```
+
+**Internal-working redirect:** See [HashSet](internal-working/02-hashset.md) to understand its relationship to `HashMap`, and the [HashMap equality contract](internal-working/01-hashmap-flow.md#key-equality-contract) for custom elements.
+
+## 4. Queue
+
+### What
+A `Queue` holds elements waiting to be processed. A typical queue processes in FIFO order, while a `PriorityQueue` processes by priority.
+
+### Why
+Use a queue to separate submitting work from processing it, or to always select the next item by priority.
+
+### How to choose
+
+- **`ArrayDeque`**: efficient FIFO queue or stack for single-threaded use.
+- **`PriorityQueue`**: retrieves the least or highest-priority element according to its ordering; iteration itself is not sorted.
+- **`BlockingQueue`**: coordinates producers and consumers across threads.
+
+### Real-life example
+A customer-support line can use FIFO ordering. An incident-response system can instead use a `PriorityQueue` so urgent incidents are handled first.
+
+```java
+Queue<Integer> urgentFirst = new PriorityQueue<>(Comparator.reverseOrder());
+urgentFirst.add(2);
+urgentFirst.add(5);
+System.out.println(urgentFirst.poll()); // 5
+```
+
+See [PriorityQueueDemo.java](examples/07-priority-queue/PriorityQueueDemo.java) and [PriorityQueue internals](internal-working/07-priority-queue.md).
+
+## 5. Comparator
+
+### What
+A `Comparator<T>` defines an ordering outside the class being compared.
+
+### Why
+Use it when a type needs multiple sort orders, or when you cannot or should not change the type itself.
+
+### How
+Provide a comparison rule to `sort()`, `PriorityQueue`, `TreeSet`, or `TreeMap`.
+
+### Real-life example
+An employee report may sort the same employees by salary for compensation review and by name for a directory.
+
+```java
+employees.sort(Comparator.comparingInt(Employee::salary).reversed());
+```
+
+**Interview check:** In a `TreeMap` or `TreeSet`, a comparator result of `0` means the values occupy the same ordering position and are treated as the same key/element. See [Comparator and Comparable](internal-working/09-comparable-comparator.md).
+
+## 6. Comparable
+
+### What
+`Comparable<T>` defines a type's natural/default ordering with `compareTo()`.
+
+### Why
+Use it when the class has one clear, broadly accepted default order.
+
+### How
+Implement `compareTo()` in the class, such as ordering invoices by invoice number. Use a `Comparator` for alternate sort orders.
+
+### Real-life example
+A leaderboard may define a player's natural order by score, while separate views can use name or join date.
+
+```java
+final class Version implements Comparable<Version> {
+    private final int major;
+
+    Version(int major) { this.major = major; }
+
+    @Override
+    public int compareTo(Version other) {
+        return Integer.compare(major, other.major);
+    }
+}
+```
+
+See [Comparator and Comparable](internal-working/09-comparable-comparator.md) for collection behavior and common ordering pitfalls.
+
+## 7. Other Interview Hotspots
+
+### Hashing contract: `equals()` and `hashCode()`
+**What:** `equals()` defines logical equality; `hashCode()` helps hash-based collections locate a bucket.
+
+**Why:** If equal objects have different hash codes, `HashMap` and `HashSet` can fail to find or deduplicate them correctly.
+
+**How:** If `a.equals(b)` is true, `a.hashCode()` must equal `b.hashCode()`. Collisions are allowed for unequal objects.
+
+**Real-life example:** Two separately loaded customer records with the same stable customer ID should compare as the same logical customer when that is the domain's equality rule.
+
+See [the full hashing contract](internal-working/01-hashmap-flow.md#key-equality-contract).
+
+### LRU cache with `LinkedHashMap`
+**What:** An LRU cache evicts the least recently used entry when it reaches capacity.
+
+**Why:** It keeps recently requested data available while bounding memory.
+
+**How:** Use access-order `LinkedHashMap` and remove the eldest entry when the maximum size is exceeded. This class is not thread-safe by itself.
+
+**Real-life example:** A service caches recently used product details to avoid repeating expensive reads.
+
+See [LinkedHashMap and LRU cache](internal-working/03-linkedhashmap-lru.md) and run [LinkedHashMapLruCacheDemo.java](examples/03-linkedhashmap-lru/LinkedHashMapLruCacheDemo.java).
+
+### Concurrent collections
+**What:** Concurrent collections are designed for safe access by multiple threads, with different consistency and performance trade-offs.
+
+**Why:** A regular `HashMap` or `ArrayList` does not become thread-safe merely because several threads share it.
+
+**How:** Choose `ConcurrentHashMap` for concurrent key-value access, `CopyOnWriteArrayList` for read-heavy/rare-write lists, or a suitable `BlockingQueue` for producer-consumer handoff. Use atomic operations such as `merge()` instead of check-then-act sequences.
+
+**Real-life example:** Multiple request threads can increment shared event counts using `ConcurrentHashMap.merge()`.
+
+See [ConcurrentHashMap internals](internal-working/04-concurrenthashmap.md) and run [ConcurrentCollectionsDemo.java](examples/04-concurrent-collections/ConcurrentCollectionsDemo.java).
+
+## Quick Choice Reminder
 
 ```text
-sorted key set
-       -> Red-Black Tree
-       -> get/put/remove in O(log n)
-       -> in-order traversal produces sorted iteration
+Need position or duplicates?       -> List
+Need lookup by key?                 -> Map
+Need uniqueness?                    -> Set
+Need work in a processing line?     -> Queue
+Need sorted keys/elements?          -> TreeMap / TreeSet
+Need a custom ordering?              -> Comparator
+Need one natural ordering?           -> Comparable
+Need concurrent access?              -> concurrent collection, chosen by workload
 ```
-
-A `PriorityQueue` uses heap-based priority ordering rather than maintaining a sorted iteration order. A `TreeMap` is suitable when sorted lookup, range views, floor/ceiling operations, or sorted key iteration are needed.
-
-The comparator must be consistent with the intended key identity. If it returns `0` for two keys, the map treats them as the same key even if `equals()` says otherwise.
-
-`Comparable` puts natural ordering inside a class through `compareTo()`. `Comparator` supplies custom ordering externally through `compare()`, so one class can be sorted by name, age, salary, or another field in different situations.
-
-## 7. Concurrent Collections
-
-### ArrayList versus CopyOnWriteArrayList
-
-`ArrayList` uses a resizable backing array. It is fast for indexed access and ordinary single-threaded work, but not thread-safe for concurrent structural changes. Its fail-fast iterator tracks structural modifications and throws `ConcurrentModificationException` when the collection changes outside the iterator's safe remove operation.
-
-`CopyOnWriteArrayList` is a thread-safe list for read-heavy, write-rare workloads:
-
-- Every add, set, or remove copies the backing array.
-- The write is therefore expensive; it is not ideal for frequent updates.
-- Iterators read a snapshot and continue without `ConcurrentModificationException`.
-
-The snapshot is not a guarantee that an iteration sees every later update. It guarantees that one iteration uses a stable view of the array captured when the iterator was created.
-
-### `HashMap`
-Not thread-safe. Concurrent structural updates require external coordination.
-
-### `Hashtable`
-A legacy synchronized map. Its broad synchronization can reduce concurrency, it does not allow null keys or values, and new code usually prefers modern alternatives.
-
-### `ConcurrentHashMap`
-Designed for concurrent access. Modern implementations use a combination of volatile state, CAS operations, and localized synchronization around contended bins rather than one lock for the entire map. It does not allow null keys or values.
-
-Its iterators are weakly consistent: they do not throw `ConcurrentModificationException` merely because another thread updates the map, but they are not a frozen snapshot. Compound actions should use atomic methods such as `putIfAbsent`, `computeIfAbsent`, or `merge` rather than separate check-then-act steps.
-
-### Other useful choices
-
-- `Collections.synchronizedMap(...)` wraps a map with synchronization but still requires care during iteration.
-- `CopyOnWriteArrayList` is useful when reads greatly outnumber writes; each write copies the backing array.
-- `BlockingQueue` implementations coordinate producers and consumers.
-
-## 8. Iterators and Performance
-
-Fail-fast iterators usually detect structural modification and throw `ConcurrentModificationException`, but this is a best-effort bug detector, not a concurrency guarantee. Use `Iterator.remove()` for safe removal during iteration, or use collection methods such as `removeIf`.
-
-Typical complexity:
-
-| Structure | Lookup | Add | Remove | Ordering |
-| --- | --- | --- | --- | --- |
-| `ArrayList` | index $O(1)$, search $O(n)$ | end amortized $O(1)$ | middle $O(n)$ | insertion |
-| `HashMap` | average $O(1)$ | average $O(1)$ | average $O(1)$ | none |
-| `TreeMap` | $O(\log n)$ | $O(\log n)$ | $O(\log n)$ | sorted keys |
-| `LinkedHashMap` | average $O(1)$ | average $O(1)$ | average $O(1)$ | insertion/access |
-
-Always include memory overhead, ordering, mutation patterns, and thread-safety requirements in an interview comparison.
-
----
-
-_This concept guide is based on original content by Ben Evans, Martijn Verburg, and other authors of "The Well-Grounded Java Developer" (Manning Publications)._

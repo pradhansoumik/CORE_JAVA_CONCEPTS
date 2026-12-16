@@ -1,0 +1,25 @@
+# Collection Internals — Study Index
+
+These notes explain one implementation at a time. Start with the concepts overview, then use the relevant deep dive when preparing internals interview questions.
+
+1. [HashMap: put, get, collisions, and resize](01-hashmap-flow.md)
+2. [HashSet and LinkedHashSet](02-hashset.md)
+3. [LinkedHashMap and LRU cache](03-linkedhashmap-lru.md)
+4. [ConcurrentHashMap](04-concurrenthashmap.md)
+5. [ArrayList and CopyOnWriteArrayList](05-list-implementations.md)
+6. [TreeMap and TreeSet](06-trees-and-sorted-collections.md)
+7. [PriorityQueue](07-priority-queue.md)
+8. [Iterators and fail-fast behavior](08-iterators-and-fail-fast.md)
+9. [Comparable and Comparator](09-comparable-comparator.md)
+
+## Source Version
+
+The implementation walkthroughs were checked against the installed Oracle JDK **17.0.9 LTS** source archive:
+
+```text
+C:\Program Files\Java\jdk-17\lib\src.zip
+```
+
+Relevant source entries include `java.base/java/util/HashMap.java`, `HashSet.java`, `LinkedHashMap.java`, `TreeMap.java`, `PriorityQueue.java`, `ArrayList.java`, and `java.base/java/util/concurrent/ConcurrentHashMap.java` / `CopyOnWriteArrayList.java`.
+
+The diagrams describe the inspected JDK implementation. Public API contracts are more stable than implementation details; verify internals against the target Java release when versions differ.

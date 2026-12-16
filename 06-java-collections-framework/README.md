@@ -4,18 +4,19 @@ Java Collections is a major interview topic. Focus on choosing the right structu
 
 ## Learning Path
 
-1. Collection hierarchy and core contracts: `Iterable`, `Collection`, `List`, `Set`, `Queue`, and `Map`.
-2. Choosing `ArrayList`, `LinkedList`, sets, queues, and maps.
-3. `HashMap` internals: hashing, buckets, collisions, resizing, and key equality.
-4. `HashSet` internals and uniqueness through `equals()` and `hashCode()`.
-5. `LinkedHashMap`, ordering, and LRU cache design.
-6. `TreeMap`, comparators, and sorted ordering.
-7. `Hashtable`, `HashMap`, `ConcurrentHashMap`, and other thread-safe collections.
-8. Iterators, fail-fast behavior, safe removal, complexity, and memory trade-offs.
+1. `List`: ordering, duplicates, implementation choices, and mutability.
+2. `Map`: key-value lookup and choosing a map by order or concurrency needs.
+3. `Set`: uniqueness, equality, and ordering.
+4. `Queue`: FIFO processing, priority ordering, and producer-consumer use.
+5. `Comparator`: external and custom ordering.
+6. `Comparable`: natural ordering.
+7. Interview hotspots: hashing contracts, LRU caches, concurrent collections, iteration, and performance.
+8. Study implementation details in the separate [Internal Working index](internal-working/README.md), then open the individual collection note you need.
 
 ## Study Files
 
 - [Concept guide](concepts.md)
+- [Internal working notes](internal-working/README.md): focused files for `HashMap`, `HashSet`, `LinkedHashMap`, `ConcurrentHashMap`, list implementations, trees, priority queues, iterators, and ordering.
 - [Interview questions](interview-questions.md)
 - [Scenario-based questions](scenario-based/)
 - [Scenario template](../templates/SCENARIO_TEMPLATE.md)
