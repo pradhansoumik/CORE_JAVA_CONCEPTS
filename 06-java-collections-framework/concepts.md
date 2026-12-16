@@ -29,7 +29,7 @@ System.out.println(playlist.get(1));
 
 **Related interview point:** `Arrays.asList()` creates a fixed-size, array-backed list: `set()` works, but adding/removing does not. `List.of()` creates an unmodifiable list and rejects `null`.
 
-**Internal-working redirect:** Full `ArrayList`, `CopyOnWriteArrayList`, `Arrays.asList()`, `List.of()`, fail-fast iterator, and snapshot details are in [List implementations](internal-working/05-list-implementations.md). The original supplied notes are [ArrayList Vs CopyOnWriteArrayList.java](ArrayList%20Vs%20CopyOnWriteArrayList.java) and [List of vs asList.java](List%20of%20vs%20asList.java).
+**Internal-working redirect:** Full `ArrayList`, `CopyOnWriteArrayList`, `Arrays.asList()`, `List.of()`, fail-fast iterator, and snapshot details are in [List implementations](internal-working/05-list-implementations.md).
 
 ## 2. Map
 
