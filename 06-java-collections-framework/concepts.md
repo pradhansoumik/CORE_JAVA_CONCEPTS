@@ -27,9 +27,9 @@ playlist.add("Favorite track"); // duplicates are allowed
 System.out.println(playlist.get(1));
 ```
 
-**Related interview point:** `Arrays.asList()` creates a fixed-size, array-backed list: `set()` works, but adding/removing does not. `List.of()` creates an unmodifiable list and rejects `null`. See [ListFactoriesDemo.java](examples/06-list-factories/ListFactoriesDemo.java).
+**Related interview point:** `Arrays.asList()` creates a fixed-size, array-backed list: `set()` works, but adding/removing does not. `List.of()` creates an unmodifiable list and rejects `null`.
 
-**Internal-working redirect:** `ArrayList`, fail-fast iteration, and `CopyOnWriteArrayList` snapshots are explained in [List implementations](internal-working/05-list-implementations.md) and [Iterators](internal-working/08-iterators-and-fail-fast.md).
+**Internal-working redirect:** Full `ArrayList`, `CopyOnWriteArrayList`, `Arrays.asList()`, `List.of()`, fail-fast iterator, and snapshot details are in [List implementations](internal-working/05-list-implementations.md). The original supplied notes are [ArrayList Vs CopyOnWriteArrayList.java](ArrayList%20Vs%20CopyOnWriteArrayList.java) and [List of vs asList.java](List%20of%20vs%20asList.java).
 
 ## 2. Map
 

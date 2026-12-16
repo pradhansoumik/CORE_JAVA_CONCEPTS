@@ -42,3 +42,39 @@ flowchart LR
 Its iterator is snapshot-based: later writes do not alter the array being traversed and do not trigger fail-fast exceptions. That iterator will not see those later writes.
 
 Choose it for read-heavy, write-rare workloads. Writes are $O(n)$ and copy the backing array, so it is a poor fit for frequent updates or very large lists with write activity.
+
+---
+
+## Important Notes
+
+## `Arrays.asList()` vs `List.of()`
+
+### `Arrays.asList()`
+
+`Arrays.asList(...)` creates a fixed-size list backed by an array.
+
+```java
+List<String> list1 = Arrays.asList("A", "B", "C");
+list1.set(1, "X"); // Allowed: [A, X, C]
+// list1.add("D"); // UnsupportedOperationException
+// list1.remove(0); // UnsupportedOperationException
+```
+
+- `set()` is allowed because it updates the backing array.
+- `add()` and `remove()` are not supported because the list size is fixed.
+
+### `List.of()`
+
+`List.of(...)` is immutable and was introduced in Java 9.
+
+```java
+List<String> list2 = List.of("A", "B", "C");
+// list2.set(1, "X"); // UnsupportedOperationException
+// list2.add("D");    // UnsupportedOperationException
+// list2.remove(0);    // UnsupportedOperationException
+```
+
+- No `add`, `remove`, or `set`.
+- `null` elements are not allowed.
+
+**Key takeaway:** use `Arrays.asList()` for updates without resizing, and `List.of()` for immutable, fixed, null-free data.
