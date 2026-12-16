@@ -77,4 +77,35 @@ List<String> list2 = List.of("A", "B", "C");
 - No `add`, `remove`, or `set`.
 - `null` elements are not allowed.
 
-**Key takeaway:** use `Arrays.asList()` for updates without resizing, and `List.of()` for immutable, fixed, null-free data.
+**Key takeaway:** use `Arrays.asList()` when you need updates but don’t need resizing, and `List.of()` when you want immutability, fixed, null-free and safety.
+
+## Supplied Reference: ArrayList vs CopyOnWriteArrayList
+
+### ArrayList
+
+- Resizable array implementation of `List`.
+- Fast reads and writes for normal use.
+- Automatically grows when capacity is exceeded.
+- Allows `null` values and duplicates.
+- Maintains insertion order.
+- Not thread-safe; concurrent modifications can cause issues.
+- Its iterator is fail-fast and tracks `modCount`.
+- Structural modification during iteration can throw `ConcurrentModificationException`.
+
+### CopyOnWriteArrayList
+
+- Thread-safe variant of `ArrayList` in `java.util.concurrent`.
+- Every write creates a new copy of the underlying array.
+- Safe for concurrent reads and writes.
+- Ideal for read-heavy scenarios with rare modifications.
+- Writes are slower because the array is copied.
+- No `ConcurrentModificationException` during iteration.
+- Its iterator uses a snapshot captured when iteration begins.
+- Modifying the list during iteration does not affect the existing snapshot.
+
+**Memory rule:**
+
+```text
+ArrayList               -> fast single-threaded usage, fail-fast iterator
+CopyOnWriteArrayList    -> read-heavy concurrent usage, snapshot iterator
+```
