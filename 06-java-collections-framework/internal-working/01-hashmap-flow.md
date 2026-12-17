@@ -1,6 +1,6 @@
 # HashMap Internals: Follow the Key
 
-## Source Checked
+### Source Checked
 
 Oracle JDK 17.0.9 source: `java.base/java/util/HashMap.java`. The key methods are `hash()`, `put()`, `putVal()`, `get()`, `getNode()`, and `resize()`.
 
@@ -37,9 +37,13 @@ In the JDK 17 source, public `put()` calls `hash(key)` and then `putVal(...)`.
 
 ```java
 Map<String, Integer> stock = new HashMap<>();
-stock.put("tea", 4);  // hash -> bucket -> create node
-stock.put("tea", 7);  // same key -> replace value; put returns old value 4
-int count = stock.get("tea");
+Integer first = stock.put("tea", 4); // null: no previous value
+Integer old = stock.put("tea", 7);   // 4: previous value is replaced
+int current = stock.get("tea");      // 7: current stored value
+
+System.out.println(first);   // null
+System.out.println(old);     // 4
+System.out.println(current); // 7
 ```
 
 ## Collision Example: Put, Then Get
@@ -104,7 +108,63 @@ This split avoids recomputing each key's `hashCode()`. Resizing costs time and m
 
 In JDK 17, heavily populated bins may become red-black trees when the table is large enough. The source constants are commonly summarized as treeify threshold 8, untreeify threshold 6, and minimum table capacity 64. These are implementation details, not a `Map` guarantee.
 
-## Remember It
+
+## Quick Interview Summary
+
+* `HashMap` stores key-value pairs in a hash table.
+* It uses `hashCode()` to locate a bucket and `equals()` to distinguish keys inside that bucket to handle collision.
+* In case multiple keys hash to the same bucket (collision), it uses a linked list or a red-black tree (from Java 8 onwards) for efficient lookup.
+* Putting an equal key replaces the existing value instead of storing a duplicate key.
+
+### Storage Structure
+
+In JDK 17, the source declares a table of buckets such as:
+
+```java
+transient Node<K, V>[] table;
+```
+
+A bucket is a slot in this array. A bin starts with a `Node` (Entry<K,V> in earlier versions).
+
+A `Node` contains:
+
+- `key`
+- `value`
+-  the stored hash
+- `next`, linking to another node in a collision chain
+
+```text
+bucket array
+  [0] -> null
+  [10] -> Node(key=1, value="green", hash=42, next=Node(key=2, ...))
+```
+
+### `hashCode()` and `equals()`
+
+When you put a key:
+
+* hashCode() is called → gives a bucket index.
+* It checks if a key already exists in that bucket using equals().
+* If the key exists, the value is updated.
+* If not, a new node is added.
+
+### Java 7 vs Java 8+ Collision Handling
+
+- **Java 7 and earlier:** collided entries are generally handled by linked lists.
+- **Java 8 and later:** a bucket starts as a linked list and may be converted to a red-black tree after enough collisions and when the table is large enough.
+- Treeification improves worst-case lookup from $O(n)$ toward $O(\log n)$ for large collision bins.
+- Untreeification can occur after a bin shrinks or a resize.
+
+These thresholds are JDK implementation details and are not part of the public `Map` contract.
+
+### Load Factor and Rehashing
+	
+* Default load factor = 0.75
+* when size exceeds `capacity` × `loadFactor`, the map resizes (doubles capacity).
+* existing entries are rehashed and redistributed, which is expensive.
+
+
+### Remember It
 
 ```text
 PUT: hash -> bucket -> empty / equal / collision -> add or replace -> resize check
@@ -112,3 +172,50 @@ GET: hash -> same bucket -> first / chain / tree -> equals -> value
 ```
 
 If `a.equals(b)` is true, `a.hashCode()` must equal `b.hashCode()`. Unequal keys may share a hash; `equals()` separates them. Never mutate fields used by a key's equality/hash after inserting it.
+
+### Duplicate-Key Replacement Example
+
+```java
+HashMap<String, Integer> map = new HashMap<>();
+
+Integer first = map.put("apple", 1); // null
+Integer second = map.put("banana", 2); // null
+Integer replaced = map.put("apple", 3); // 1
+
+System.out.println(replaced);       // 1: previous value
+System.out.println(map.get("apple")); // 3: current value
+System.out.println(map.size());     // 2: same key, no duplicate entry
+```
+
+The second `put("apple", 3)` does not create a second key. JDK `putVal()` finds the equal existing key and replaces its value.
+
+### Null Keys
+
+`HashMap` allows one null key. JDK `hash()` returns `0` for a null key, so it is placed in bucket `0`:
+
+```java
+map.put(null, 100);
+System.out.println(map.get(null)); // 100
+```
+
+A second null-key value replaces the first value instead of creating another null key.
+
+
+## Rapid Follow-Up Revision
+
+### Time complexity
+
+- **Average `get()` and `put()`:** $O(1)$ for a well-distributed hash function.
+- **Worst case before treeification:** one poorly distributed or deliberately colliding bucket could require $O(n)$ traversal.
+- **Treeified bin:** lookup can be $O(\log n)$.
+- **Resize/rehash:** $O(n)$ for all entries being redistributed.
+
+These are implementation examples, not a guarantee that every key has a mathematically equal distribution.
+
+### What happens during rehashing?
+
+When `size` exceeds `capacity * loadFactor`, the table grows and entries are redistributed to new buckets. JDK 17 commonly doubles capacity and splits bins using the old capacity bit. Rehashing is expensive because existing entries must be visited and linked or placed again.
+
+### Why override `hashCode()` and `equals()`?
+
+Equal keys must use the same hash code so `HashMap` can find the same lookup bucket. `equals()` decides whether two keys with the same hash are logically identical. If equal objects have different hash codes, a lookup may search the wrong bucket and return `null`.

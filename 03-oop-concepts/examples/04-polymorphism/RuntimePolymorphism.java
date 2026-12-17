@@ -52,7 +52,7 @@ public class RuntimePolymorphism
    obj.display(); // output - Child
 
  */
-class Parent
+class Parent1
 {
     void display()
     {
@@ -60,7 +60,7 @@ class Parent
     }
 }
 
-class Child extends Parent
+class Child1 extends Parent1
 {
     @Override
     void display()
@@ -82,13 +82,13 @@ class Child extends Parent
      obj.display(); // Output - Parent
 
  */
-class Parent {
+class Parent2 {
     static void display() {
         System.out.println("Parent");
     }
 }
 
-class Child extends Parent {
+class Child2 extends Parent2 {
     static void display() {
         System.out.println("Child");
     }
