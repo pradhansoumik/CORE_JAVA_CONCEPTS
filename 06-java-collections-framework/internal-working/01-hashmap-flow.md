@@ -219,3 +219,10 @@ When `size` exceeds `capacity * loadFactor`, the table grows and entries are red
 ### Why override `hashCode()` and `equals()`?
 
 Equal keys must use the same hash code so `HashMap` can find the same lookup bucket. `equals()` decides whether two keys with the same hash are logically identical. If equal objects have different hash codes, a lookup may search the wrong bucket and return `null`.
+
+### 🎯 Bonus Points (for senior interviews):
+
+* HashMap is not thread-safe — use ConcurrentHashMap in multithreaded environments.
+* Java 8, performance improved significantly with treeification.
+		
+* > hash() is not the same as key.hashCode() — it applies extra bit mixing.
