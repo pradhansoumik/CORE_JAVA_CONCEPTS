@@ -1,6 +1,6 @@
 # ArrayList and CopyOnWriteArrayList Internals
 
-## Source Checked
+### Source Checked
 
 Oracle JDK 17.0.9: `java.base/java/util/ArrayList.java` and `java.base/java/util/concurrent/CopyOnWriteArrayList.java`.
 
