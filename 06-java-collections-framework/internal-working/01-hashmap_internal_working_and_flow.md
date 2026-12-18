@@ -42,6 +42,24 @@ static class Node<K,V> implements Map.Entry<K,V> {
 
 Calling `map.put(key, value)` simply delegates to:
 
+```mermaid
+flowchart TD
+    A[map.put key/value] --> B[hash key]
+    B --> C[putVal]
+    C --> D[Step 1: initialize table if needed]
+    D --> E[Step 2: calculate bucket index]
+    E --> F{Step 3: bucket empty?}
+    F -->|yes| J[create new Node]
+    F -->|no| G[check bucket head, then tree/list]
+    G --> H{Step 4: key already exists?}
+    H -->|yes| I[replace value; return old value]
+    H -->|no| J
+    J --> K[Step 5: update size; resize if threshold crossed]
+    K --> L[return null for new key]
+```
+
+The numbered boxes match the comments in the `putVal()` code below. When a matching key is found, the method returns early with the old value; only a new mapping reaches the size/resize step.
+
 ```java
 public V put(K key, V value) {
     return putVal(hash(key), key, value, false, true);
@@ -114,9 +132,37 @@ final V putVal(int hash, K key, V value, boolean onlyIfAbsent, boolean evict) {
 * When a new key is inserted, `putVal()` skips Step 4 and returns `null`.
 * When an existing key is found, `e` points to that node; Step 4 saves `oldValue = e.value`, overwrites `e.value = value`, and returns `oldValue`.
 
+### Follow the diagram with one key
+
+```java
+Map<String, Integer> stock = new HashMap<>();
+stock.put("tea", 4);                  // Steps 1-3: create a new mapping; returns null
+Integer previous = stock.put("tea", 7); // Step 4: replace value; returns 4
+Integer current = stock.get("tea");   // get flow: find node, then read value 7
+```
+
+The same key selects the same bucket. `putVal()` finds the existing mapping, updates its `value`, and returns the previous value. `get()` later follows its lookup flow and returns the updated value.
+
 ## 3. How `get()` Works (`getNode()` Logic)
 
 Calling `map.get(key)` delegates to `getNode()`:
+
+```mermaid
+flowchart TD
+    A[map.get key] --> B[getNode]
+    B --> C[Step 1: check table and select bucket]
+    C --> D{bucket has first node?}
+    D -->|no| H[return null]
+    D -->|yes| E[Step 2: compare first node hash and key]
+    E --> F{match?}
+    F -->|yes| I[return node.value]
+    F -->|no| G[Step 3: search tree or follow next links]
+    G --> J{matching node found?}
+    J -->|yes| I
+    J -->|no| H
+```
+
+The steps match the comments in the `getNode()` implementation below: check the table/bucket, test the first node, then search collisions only when they exist.
 
 ```java
 public V get(Object key) {

@@ -2,7 +2,7 @@
 
 These notes explain one implementation at a time. Start with the concepts overview, then use the relevant deep dive when preparing internals interview questions.
 
-1. [HashMap: put, get, collisions, and resize](01-hashmap-flow.md)
+1. [HashMap: internal working and put/get flow](01-hashmap_internal_working_and_flow.md)
 2. [HashSet and LinkedHashSet](02-hashset.md)
 3. [LinkedHashMap and LRU cache](03-linkedhashmap-lru.md)
 4. [ConcurrentHashMap](04-concurrenthashmap.md)
