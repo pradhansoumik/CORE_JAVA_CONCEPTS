@@ -45,6 +45,7 @@ Choose it when you need to find a value by a meaningful key rather than scan eve
 - **`LinkedHashMap`**: preserves insertion or access order.
 - **`TreeMap`**: keeps keys sorted; useful for range and ordered-key operations.
 - **`ConcurrentHashMap`**: supports concurrent access and atomic map operations.
+- **`Hashtable`**: legacy thread-safe map with coarse-grained synchronization; generally prefer `ConcurrentHashMap` for new concurrent code.
 
 ### Real-life example
 A student directory maps student IDs to student records. Looking up one ID is direct, while searching an `ArrayList` may require checking every student.
@@ -55,7 +56,7 @@ studentsById.put(1042, "Samira");
 System.out.println(studentsById.get(1042));
 ```
 
-**Interview focus:** `HashMap` internals, `ConcurrentHashMap` concurrency, and `LinkedHashMap` LRU cache behavior are major topics. Start with [HashMap internal working and flow](internal-working/01-hashmap-internal-working-and-flow.md), [ConcurrentHashMap internal working and flow](internal-working/02-concurrent-hashmap-internal-working-and-flow.md), and [LinkedHashMap and LRU cache](internal-working/03-linkedhashmap-lru.md).
+**Interview focus:** `HashMap` internals, `Hashtable` vs modern map implementations, `ConcurrentHashMap` concurrency, and `LinkedHashMap` LRU cache behavior are major topics. Start with [HashMap internal working and flow](internal-working/01-hashmap-internal-working-and-flow.md), [Hashtable internal working and flow](internal-working/03-hashtable-internal-working-and-flow.md), [ConcurrentHashMap internal working and flow](internal-working/02-concurrent-hashmap-internal-working-and-flow.md), and [LinkedHashMap and LRU cache](internal-working/03-linkedhashmap-lru.md).
 
 ## 3. Set
 
