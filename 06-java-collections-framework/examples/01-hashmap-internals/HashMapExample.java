@@ -2,7 +2,18 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class HashMapExample {
-    public static void main(String[] args) {
+    public static void main(String[] args)
+    {
+        Map<String, Integer> stock = new HashMap<>();
+        Integer first = stock.put("tea", 4); // null: no previous value
+        Integer old = stock.put("tea", 7);   // 4: previous value is replaced
+        int current = stock.get("tea");      // 7: current stored value
+
+        System.out.println(first);   // null
+        System.out.println(old);     // 4
+        System.out.println(current); // 7
+
+        /* +++++++++++++++++++++++++++++++++++  **/
 
         Map<Integer, String> map = new HashMap<>();
 
@@ -16,8 +27,8 @@ public class HashMapExample {
         map.put(10,"Hey Chiku");
         map.put(7,"Hey Rumki");
         map.put(8,"Hey Rig");
-        map.put(12,"Hey Kocho");
-        map.put(12,"Hey Kocho");
+        map.put(12,"Hey There");
+        map.put(12,"Hey There");
         System.out.println("1. INSERTION ORDER TEST : "+map);
 
         // NULL key Test!

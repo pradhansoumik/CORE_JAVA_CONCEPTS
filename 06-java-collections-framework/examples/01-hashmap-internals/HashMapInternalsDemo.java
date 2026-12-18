@@ -2,7 +2,9 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class HashMapInternalsDemo {
-    public static void main(String[] args) {
+
+    public static void main(String[] args)
+    {
         Map<Key, String> users = new HashMap<>();
         users.put(new Key(1, "Asha"), "Admin");
         users.put(new Key(17, "Ben"), "Viewer");

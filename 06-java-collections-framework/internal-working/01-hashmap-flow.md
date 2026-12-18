@@ -4,6 +4,37 @@
 
 Oracle JDK 17.0.9 source: `java.base/java/util/HashMap.java`. The key methods are `hash()`, `put()`, `putVal()`, `get()`, `getNode()`, and `resize()`.
 
+## The Bucket Array and `Node`
+
+The table is an array whose slots point to the first node in a bucket:
+
+```java
+transient Node<K, V>[] table;
+```
+
+In JDK 17, `Node` is a **static nested class**, not an object created for every empty bucket. It represents one stored key-value mapping and implements `Map.Entry<K, V>`:
+
+```java
+static class Node<K, V> implements Map.Entry<K, V> {
+    final int hash;       // hash spread computed for this key
+    final K key;          // key used to find the mapping
+    V value;              // value returned by get(); may change on replacement
+    Node<K, V> next;      // next mapping in this bucket's linked chain
+}
+```
+
+The array gives direct access to a bucket index. `next` connects entries that land in the same bucket. In a treeified bucket, `HashMap` uses `TreeNode` entries instead of walking only a linked chain.
+
+```text
+table (array of bucket heads)
+index 0  -> null
+index 1  -> Node(key=A, value=1, next=null)
+index 2  -> Node(key=B, value=2, next=Node(key=C, value=3, next=null))
+            ^ bucket head                       ^ collision entry
+```
+
+`size` counts mappings in the whole map; `threshold` determines when the table should resize. Empty array slots do not have `Node` objects.
+
 ## Picture First
 
 ```mermaid
@@ -25,7 +56,15 @@ flowchart LR
 
 ## `put(key, value)`: How the Key Travels
 
-In the JDK 17 source, public `put()` calls `hash(key)` and then `putVal(...)`.
+The public method is intentionally short in JDK 17:
+
+```java
+public V put(K key, V value) {
+    return putVal(hash(key), key, value, false, true);
+}
+```
+
+So the work flows through two methods: `hash()` prepares the hash, and `putVal()` finds or changes the mapping.
 
 1. **Hash:** `hash()` returns `0` for a null key; otherwise it applies `h ^ (h >>> 16)` to the key's `hashCode()`.
 2. **Choose bucket:** `putVal()` uses `(capacity - 1) & hash`. The table is lazily allocated; the default first capacity is 16.
@@ -34,6 +73,59 @@ In the JDK 17 source, public `put()` calls `hash(key)` and then `putVal(...)`.
 5. **Same key:** replace its value and return the old value.
 6. **Collision:** walk the linked nodes, or search a tree bin. Add a new node if the key is not already present.
 7. **Resize check:** after adding, if `size > threshold`, resize. Default load factor is `0.75`, so a capacity-16 table has threshold 12.
+
+### `putVal()` branch-by-branch
+
+This simplified shape follows the JDK method while leaving out bookkeeping and subclass hooks:
+
+```java
+Node<K, V>[] tab = table;
+if (tab == null || tab.length == 0) {
+    tab = resize();                         // allocate the table lazily
+}
+
+int index = (tab.length - 1) & hash;
+Node<K, V> first = tab[index];
+
+if (first == null) {
+    tab[index] = newNode(hash, key, value, null);
+} else if (sameKey(first, hash, key)) {
+    first.value = value;                    // replace existing value
+} else {
+    // Search a tree bin or walk the linked nodes.
+    // Replace an equal key, otherwise append a new node.
+}
+
+if (newMappingWasAdded && ++size > threshold) {
+    resize();
+}
+```
+
+`sameKey` above is explanatory pseudocode, not a JDK method. In `putVal()`, the actual comparison checks the stored hash and then object identity or `key.equals(existingKey)`.
+
+```mermaid
+flowchart TD
+    A[HashMap.put key value] --> B[hash key]
+    B --> C[putVal receives hash key value]
+    C --> D{table missing or empty?}
+    D -->|yes| E[resize initializes table]
+    D -->|no| F[calculate bucket index]
+    E --> F
+    F --> G{bucket empty?}
+    G -->|yes| H[create first Node]
+    G -->|no| I[compare hash and key]
+    I -->|same mapping| J[replace value and return old value]
+    I -->|different mapping| K[search chain or tree]
+    K -->|equal key found| J
+    K -->|key absent| L[add Node]
+    H --> M[increment size]
+    L --> M
+    M --> N{size exceeds threshold?}
+    N -->|yes| O[resize table]
+    N -->|no| P[return null]
+```
+
+The return value is important: replacing an existing key returns its old value; inserting a new key returns `null`. The new value remains stored in the map.
 
 ```java
 Map<String, Integer> stock = new HashMap<>();
@@ -74,7 +166,84 @@ get ProductKey(2) -> bucket 10 -> compare id=1 -> compare id=2 -> "dark"
 
 ## `get(key)`: How the Lookup Travels
 
-Public `get()` calls `getNode()`:
+The public JDK 17 method delegates the search to `getNode()` and then extracts the value:
+
+```java
+public V get(Object key) {
+    Node<K, V> node;
+    return (node = getNode(key)) == null ? null : node.value;
+}
+```
+
+This means `getNode()` finds the mapping; `get()` returns its `value` field. A `null` result means either no matching node was found or the stored value is `null`.
+
+### `getNode()` branch-by-branch
+
+1. If the table has not been initialized, there is no mapping to find.
+2. Hash the lookup key and calculate the same bucket index used by `putVal()`.
+3. If the bucket is empty, return `null`.
+4. Compare the first node's hash, then identity or `equals()`; return it if it matches.
+5. If that first node has a `next` entry, search the tree if the bin is treeified; otherwise follow `next` through the linked chain.
+6. If no node matches, return `null`; public `get()` converts that to a null result.
+
+This source-shaped excerpt leaves out declarations and comments but follows the JDK 17 `getNode()` branches:
+
+```java
+if (table exists and has entries) {
+    hash = hash(key);
+    first = table[(table.length - 1) & hash];
+
+    if (first is not null) {
+        if (first.hash == hash && (first.key == key || key.equals(first.key)))
+            return first;
+
+        if (first.next is not null) {
+            if (first is a TreeNode)
+                search the tree;
+            else
+                walk the linked nodes and compare hash plus key equality;
+        }
+    }
+}
+return null;
+```
+
+The table check comes first in the actual method. The hash and bucket lookup are evaluated only when the table exists and is non-empty.
+
+```mermaid
+flowchart TD
+    A[HashMap.get lookupKey] --> B[getNode lookupKey]
+    B --> C{table initialized and non-empty?}
+    C -->|no| F[return null]
+    C -->|yes| D[hash key and calculate bucket]
+    D --> E{bucket has first node?}
+    E -->|no| F
+    E -->|yes| G[compare first node hash and key]
+    G --> H{same object or equals?}
+    H -->|yes| I[return matching Node]
+    H -->|no| J{first node has next?}
+    J -->|no| F
+    J -->|yes| K{tree bin?}
+    K -->|yes| L[search tree]
+    K -->|no| M[walk linked nodes]
+    L --> N{match found?}
+    M --> N
+    N -->|yes| I
+    N -->|no| F
+    I --> O[get returns node.value]
+```
+
+### Map the flow to a tiny example
+
+```java
+Map<String, Integer> stock = new HashMap<>();
+stock.put("tea", 4);             // putVal creates a Node in its bucket
+Integer count = stock.get("tea"); // getNode finds Node; get returns value 4
+```
+
+If the lookup key is a different `String` object with the same contents, `equals()` succeeds and the same mapping is found.
+
+The JDK search shape is:
 
 ```mermaid
 flowchart LR
