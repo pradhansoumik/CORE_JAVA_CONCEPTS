@@ -55,7 +55,7 @@ studentsById.put(1042, "Samira");
 System.out.println(studentsById.get(1042));
 ```
 
-**Interview focus:** `HashMap` internals, `ConcurrentHashMap` concurrency, and `LinkedHashMap` LRU cache behavior are major topics. Start with [HashMap internal working and flow](internal-working/01-hashmap_internal_working_and_flow.md), [ConcurrentHashMap](internal-working/04-concurrenthashmap.md), and [LinkedHashMap and LRU cache](internal-working/03-linkedhashmap-lru.md).
+**Interview focus:** `HashMap` internals, `ConcurrentHashMap` concurrency, and `LinkedHashMap` LRU cache behavior are major topics. Start with [HashMap internal working and flow](internal-working/01-hashmap-internal-working-and-flow.md), [ConcurrentHashMap internal working and flow](internal-working/02-concurrent-hashmap-internal-working-and-flow.md), and [LinkedHashMap and LRU cache](internal-working/03-linkedhashmap-lru.md).
 
 ## 3. Set
 
@@ -81,7 +81,7 @@ registeredEmails.add("samira@example.com");
 System.out.println(registeredEmails.size()); // 1
 ```
 
-**Internal-working redirect:** See [HashSet](internal-working/02-hashset.md) to understand its relationship to `HashMap`, and the [HashMap internal working note](internal-working/01-hashmap_internal_working_and_flow.md) for the `equals()`/`hashCode()` contract.
+**Internal-working redirect:** See [HashSet](internal-working/02-hashset.md) to understand its relationship to `HashMap`, and the [HashMap internal working note](internal-working/01-hashmap-internal-working-and-flow.md) for the `equals()`/`hashCode()` contract.
 
 ## 4. Queue
 
@@ -169,7 +169,7 @@ See [Comparator and Comparable](internal-working/09-comparable-comparator.md) fo
 
 **Real-life example:** Two separately loaded customer records with the same stable customer ID should compare as the same logical customer when that is the domain's equality rule.
 
-See [the full hashing contract](internal-working/01-hashmap_internal_working_and_flow.md).
+See [the full hashing contract](internal-working/01-hashmap-internal-working-and-flow.md).
 
 ### LRU cache with `LinkedHashMap`
 **What:** An LRU cache evicts the least recently used entry when it reaches capacity.
@@ -191,7 +191,7 @@ See [LinkedHashMap and LRU cache](internal-working/03-linkedhashmap-lru.md) and 
 
 **Real-life example:** Multiple request threads can increment shared event counts using `ConcurrentHashMap.merge()`.
 
-See [ConcurrentHashMap internals](internal-working/04-concurrenthashmap.md) and run [ConcurrentCollectionsDemo.java](examples/04-concurrent-collections/ConcurrentCollectionsDemo.java).
+See [ConcurrentHashMap internals](internal-working/02-concurrent-hashmap-internal-working-and-flow.md) and run [ConcurrentCollectionsDemo.java](examples/04-concurrent-collections/ConcurrentCollectionsDemo.java).
 
 ## Quick Choice Reminder
 

@@ -2,10 +2,10 @@
 
 These notes explain one implementation at a time. Start with the concepts overview, then use the relevant deep dive when preparing internals interview questions.
 
-1. [HashMap: internal working and put/get flow](01-hashmap_internal_working_and_flow.md)
+1. [HashMap: internal working and put/get flow](01-hashmap-internal-working-and-flow.md)
 2. [HashSet and LinkedHashSet](02-hashset.md)
 3. [LinkedHashMap and LRU cache](03-linkedhashmap-lru.md)
-4. [ConcurrentHashMap](04-concurrenthashmap.md)
+4. [ConcurrentHashMap: internal working and flow](02-concurrent-hashmap-internal-working-and-flow.md)
 5. [ArrayList and CopyOnWriteArrayList](05-list-implementations.md)
 6. [TreeMap and TreeSet](06-trees-and-sorted-collections.md)
 7. [PriorityQueue](07-priority-queue.md)
