@@ -25,7 +25,7 @@ static class Node<K,V> implements Map.Entry<K,V> {
 
 * **Power-of-2 Sizing:** The array length `n` is always a power of 2. This allows `HashMap` to calculate the bucket index using a fast bitwise AND instead of a slower modulo (`%`) operation:
 
-    $$\text{index} = (n - 1) \operatorname{AND} \text{hash}$$
+    $$\text{index} = (n - 1) \text{AND} \text{hash}$$
 
 * **Hash Spreading (`hash(Object key)`):** Before indexing, `HashMap` XORs the upper 16 bits of `key.hashCode()` with the lower 16 bits so high bits also participate in small-table index calculations:
 
@@ -226,7 +226,7 @@ Because `putVal()` updates `e.value` in place when a key is overwritten, `get()`
 
 A **hash collision** occurs when two *different* keys produce the same bucket index:
 
-$$(n - 1) \operatorname{AND} \text{hash}(k_1) = (n - 1) \operatorname{AND} \text{hash}(k_2)$$
+$$(n - 1) \text{AND} \text{hash}(k_1) = (n - 1) \text{AND} \text{hash}(k_2)$$
 
 This can happen either because `k1.hashCode() == k2.hashCode()` or because their lower bits match after masking with $(n - 1)$.
 
@@ -249,7 +249,7 @@ This can happen either because `k1.hashCode() == k2.hashCode()` or because their
 When `size > threshold` (where $\text{threshold} = \text{capacity} \times \text{loadFactor}$), `HashMap` doubles its bucket array capacity (`newCap = oldCap << 1`) and redistributes existing entries into the new array.
 
 ### Why rehashing is required
-Because the bucket index depends on `n` ($(n - 1) \operatorname{AND} \text{hash}$), doubling `n` adds one more bit to the mask. Every node must be placed into its correct bucket in the new array so `get()` can still find it.
+Because the bucket index depends on `n` ($(n - 1) \text{AND} \text{hash}$), doubling `n` adds one more bit to the mask. Every node must be placed into its correct bucket in the new array so `get()` can still find it.
 
 ### The JDK 8 Bitmask Optimization (No Full Re-hashing!)
 Instead of recomputing `hash(key)` and `(newCap - 1) & hash` for every node, JDK 8 checks only **one single bit**—the bit at position `oldCap` (`e.hash & oldCap`):
