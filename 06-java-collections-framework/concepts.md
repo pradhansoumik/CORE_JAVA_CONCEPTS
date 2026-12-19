@@ -56,7 +56,7 @@ studentsById.put(1042, "Samira");
 System.out.println(studentsById.get(1042));
 ```
 
-**Interview focus:** `HashMap` internals, `Hashtable` vs modern map implementations, `ConcurrentHashMap` concurrency, and `LinkedHashMap` LRU cache behavior are major topics. Start with [HashMap internal working and flow](internal-working/01-hashmap-internal-working-and-flow.md), [Hashtable internal working and flow](internal-working/03-hashtable-internal-working-and-flow.md), [ConcurrentHashMap internal working and flow](internal-working/02-concurrent-hashmap-internal-working-and-flow.md), and [LinkedHashMap and LRU cache](internal-working/03-linkedhashmap-lru.md).
+**Interview focus:** `HashMap` internals, `Hashtable` vs modern map implementations, `ConcurrentHashMap` concurrency, and `LinkedHashMap` LRU cache behavior are major topics. Start with [HashMap internal working and flow](internal-working/01-hashmap-internal-working-and-flow.md), [Hashtable internal working and flow](internal-working/03-hashtable-internal-working-and-flow.md), [ConcurrentHashMap internal working and flow](internal-working/02-concurrent-hashmap-internal-working-and-flow.md), and [LinkedHashMap and LRU cache](internal-working/4-linkedhashmap-lru-cache.md).
 
 ## 3. Set
 
@@ -181,7 +181,7 @@ See [the full hashing contract](internal-working/01-hashmap-internal-working-and
 
 **Real-life example:** A service caches recently used product details to avoid repeating expensive reads.
 
-See [LinkedHashMap and LRU cache](internal-working/03-linkedhashmap-lru.md) and run [LinkedHashMapLruCacheDemo.java](examples/03-linkedhashmap-lru/LinkedHashMapLruCacheDemo.java).
+See [LinkedHashMap and LRU cache](internal-working/4-linkedhashmap-lru-cache.md) and run [LinkedHashMapLruCacheDemo.java](examples/03-linkedhashmap-lru/LinkedHashMapLruCacheDemo.java).
 
 ### Concurrent collections
 **What:** Concurrent collections are designed for safe access by multiple threads, with different consistency and performance trade-offs.
