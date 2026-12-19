@@ -103,6 +103,15 @@ map.put(key, value)
                                        └── LinkedHashMap unlinks head from doubly-linked list
 ```
 
+```mermaid
+flowchart LR
+    A[put key/value] --> B[HashMap insert or replace]
+    B --> C[afterNodeInsertion]
+    C --> D{removeEldestEntry says evict?}
+    D -->|yes| E[Remove head / eldest entry]
+    D -->|no| F[Keep entries]
+```
+
 ### Behind the Scenes Flow: `get(key)`
 
 Unlike `put()`, `LinkedHashMap` **does** override `get()` so it can trigger `afterNodeAccess(e)` when `accessOrder == true`:
@@ -130,6 +139,16 @@ map.get(key)
         │            └── Unlinks e from current position and moves it to the tail
         │
         └── 3. Returns e.value
+```
+
+```mermaid
+flowchart LR
+    A[get key] --> B[HashMap bucket lookup]
+    B --> C[Find matching entry]
+    C --> D[afterNodeAccess]
+    D --> E[Unlink entry from current position]
+    E --> F[Append entry at tail: most recently used]
+    F --> G[Return value]
 ```
 
 > **Why this design is so clean:** `HashMap` keeps 100% of the heavy lifting—hashing, bucket indexing, collision handling, treeification, and resizing—in one place without duplicating code, while `LinkedHashMap` only plugs in doubly-linked list maintenance at the exact moments a node is created, accessed, inserted, or removed.
@@ -189,27 +208,4 @@ public class LRUCache<K, V> extends LinkedHashMap<K, V> {
 3. **What if the interviewer says "don't use `LinkedHashMap`"?**
    * Build it from scratch using:
      * A **`HashMap<K, Node>`** for $O(1)$ key lookup.
-     * A custom **Doubly Linked List** (with dummy `head` and `tail` sentinel nodes) to maintain recency in $O(1)$ without null-pointer edge cases.
-
-## `get()` Flow in Access-Order Mode
-
-```mermaid
-flowchart LR
-    A[get key] --> B[HashMap bucket lookup]
-    B --> C[Find matching entry]
-    C --> D[afterNodeAccess]
-    D --> E[Unlink entry from current position]
-    E --> F[Append entry at tail: most recently used]
-    F --> G[Return value]
-```
-
-## `put()` and Eviction Flow
-
-```mermaid
-flowchart LR
-    A[put key/value] --> B[HashMap insert or replace]
-    B --> C[afterNodeInsertion]
-    C --> D{removeEldestEntry says evict?}
-    D -->|yes| E[Remove head / eldest entry]
-    D -->|no| F[Keep entries]
-```
+     * A custom **Doubly Linked List** (with dummy `head` and `tail` sentinel nodes) to maintain recency in $O

@@ -21,10 +21,11 @@ private static class Entry<K,V> implements Map.Entry<K,V> {
 ### Key differences from `HashMap`:
 * **Default Initial Capacity:** **11** (not 16) with a default load factor of **0.75** (threshold = $\lfloor 11 \times 0.75 \rfloor = 8$).
 * **Growth Formula:** When resizing, capacity becomes:
-  $$\text{newCapacity} = (\text{oldCapacity} \times 2) + 1$$
+  > newCapacity = (oldCapacity * 2) + 1
+  
   *(This avoids powers of 2, aiming to reduce clustering with the modulo operator.)*
 * **Index Calculation:** Uses the **modulo (`%`)** operator after clearing the sign bit (`0x7FFFFFFF`) to ensure a non-negative index:
-  $$\text{index} = (\text{hash} \ \& \ \text{0x7FFFFFFF}) \ \% \ \text{table.length}$$
+  > index = (hash & 0x7FFFFFFF) % table.length
 * **No Treeification:** Unlike `HashMap` and `ConcurrentHashMap` (JDK 8+), colliding buckets **always remain singly linked lists** ($O(n)$ worst-case lookup).
 * **No `null` Keys or Values:** Calling `put(null, v)` or `put(k, null)` throws a `NullPointerException`.
 
