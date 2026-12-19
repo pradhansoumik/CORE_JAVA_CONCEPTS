@@ -208,4 +208,4 @@ public class LRUCache<K, V> extends LinkedHashMap<K, V> {
 3. **What if the interviewer says "don't use `LinkedHashMap`"?**
    * Build it from scratch using:
      * A **`HashMap<K, Node>`** for $O(1)$ key lookup.
-     * A custom **Doubly Linked List** (with dummy `head` and `tail` sentinel nodes) to maintain recency in $O
+     * A custom **Doubly Linked List** (with dummy `head` and `tail` sentinel nodes) to maintain recency in $O(1)$ without null-pointer edge cases.
