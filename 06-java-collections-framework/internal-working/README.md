@@ -3,7 +3,7 @@
 These notes explain one implementation at a time. Start with the concepts overview, then use the relevant deep dive when preparing internals interview questions.
 
 1. [HashMap: internal working and put/get flow](01-hashmap-internal-working-and-flow.md)
-2. [HashSet and LinkedHashSet](02-hashset.md)
+2. [HashSet and LinkedHashSet](06-hashset-internal.md)
 3. [LinkedHashMap and LRU cache](04-linkedhashmap-lru-cache.md)
 4. [ConcurrentHashMap: internal working and flow](02-concurrent-hashmap-internal-working-and-flow.md)
 5. [Hashtable: internal working and legacy comparison](03-hashtable-internal-working-and-flow.md)

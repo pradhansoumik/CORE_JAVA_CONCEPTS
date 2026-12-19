@@ -82,7 +82,7 @@ registeredEmails.add("samira@example.com");
 System.out.println(registeredEmails.size()); // 1
 ```
 
-**Internal-working redirect:** See [HashSet](internal-working/02-hashset.md) to understand its relationship to `HashMap`, and the [HashMap internal working note](internal-working/01-hashmap-internal-working-and-flow.md) for the `equals()`/`hashCode()` contract.
+**Internal-working redirect:** See [HashSet](internal-working/06-hashset-internal.md) to understand its relationship to `HashMap`, and the [HashMap internal working note](internal-working/01-hashmap-internal-working-and-flow.md) for the `equals()`/`hashCode()` contract.
 
 ## 4. Queue
 
