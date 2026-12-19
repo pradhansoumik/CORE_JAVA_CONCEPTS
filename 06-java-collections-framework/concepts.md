@@ -56,7 +56,7 @@ studentsById.put(1042, "Samira");
 System.out.println(studentsById.get(1042));
 ```
 
-**Interview focus:** `HashMap` internals, `Hashtable` vs modern map implementations, `ConcurrentHashMap` concurrency, and `LinkedHashMap` LRU cache behavior are major topics. Start with [HashMap internal working and flow](internal-working/01-hashmap-internal-working-and-flow.md), [Hashtable internal working and flow](internal-working/03-hashtable-internal-working-and-flow.md), [ConcurrentHashMap internal working and flow](internal-working/02-concurrent-hashmap-internal-working-and-flow.md), and [LinkedHashMap and LRU cache](internal-working/04-linkedhashmap-lru-cache.md).
+**Interview focus:** `HashMap` internals, `Hashtable` vs modern map implementations, `ConcurrentHashMap` concurrency, and `LinkedHashMap` insertion/access ordering and LRU cache behavior are major topics. Start with [HashMap internal working and flow](internal-working/01-hashmap-internal-working-and-flow.md), [Hashtable internal working and flow](internal-working/03-hashtable-internal-working-and-flow.md), [ConcurrentHashMap internal working and flow](internal-working/02-concurrent-hashmap-internal-working-and-flow.md), and [LinkedHashMap and LRU cache](internal-working/04-linkedhashmap-lru-cache.md). Run [LinkedHashMapOrderDemo.java](examples/03-linkedhashmap-lru/LinkedHashMapOrderDemo.java) to compare insertion order with access order.
 
 ## 3. Set
 
@@ -177,11 +177,11 @@ See [the full hashing contract](internal-working/01-hashmap-internal-working-and
 
 **Why:** It keeps recently requested data available while bounding memory.
 
-**How:** Use access-order `LinkedHashMap` and remove the eldest entry when the maximum size is exceeded. This class is not thread-safe by itself.
+**How:** Use access-order `LinkedHashMap` and remove the eldest entry when the maximum size is exceeded. Run [LinkedHashMapOrderDemo.java](examples/03-linkedhashmap-lru/LinkedHashMapOrderDemo.java) to see access-order behavior; this class is not thread-safe by itself.
 
 **Real-life example:** A service caches recently used product details to avoid repeating expensive reads.
 
-See [LinkedHashMap and LRU cache](internal-working/04-linkedhashmap-lru-cache.md) and run [LinkedHashMapLruCacheDemo.java](examples/03-linkedhashmap-lru/LinkedHashMapLruCacheDemo.java).
+See [LinkedHashMap and LRU cache](internal-working/04-linkedhashmap-lru-cache.md), run [LinkedHashMapOrderDemo.java](examples/03-linkedhashmap-lru/LinkedHashMapOrderDemo.java), or run [LinkedHashMapLruCacheDemo.java](examples/03-linkedhashmap-lru/LinkedHashMapLruCacheDemo.java).
 
 ### Concurrent collections
 **What:** Concurrent collections are designed for safe access by multiple threads, with different consistency and performance trade-offs.
