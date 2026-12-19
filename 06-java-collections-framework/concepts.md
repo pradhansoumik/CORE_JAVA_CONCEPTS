@@ -82,7 +82,9 @@ registeredEmails.add("samira@example.com");
 System.out.println(registeredEmails.size()); // 1
 ```
 
-**Internal-working redirect:** See [HashSet](internal-working/06-hashset-internal-working-and-flow.md), [LinkedHashSet](internal-working/07-linkedhashset-internal-working-and-flow.md), or [TreeSet](internal-working/08-treeset-internal-working-and-flow.md) for implementation details. Review the [HashMap internal working note](internal-working/01-hashmap-internal-working-and-flow.md) for the `equals()`/`hashCode()` contract and the [TreeMap and TreeSet note](internal-working/06-trees-and-sorted-collections.md) for sorted-set behavior.
+**Internal-working redirect:** See [HashSet](internal-working/06-hashset-internal-working-and-flow.md), [LinkedHashSet](internal-working/07-linkedhashset-internal-working-and-flow.md), or [TreeSet](internal-working/08-treeset-internal-working-and-flow.md) for Set implementations. Review [TreeMap internals](internal-working/05-treemap-internal-working-and-flow.md) for sorted-key behavior and the [HashMap internal working note](internal-working/01-hashmap-internal-working-and-flow.md) for the `equals()`/`hashCode()` contract.
+
+Run [SetMasterDemo.java](examples/02-hashset/SetMasterDemo.java) to compare `HashSet`, `LinkedHashSet`, and `TreeSet` ordering, duplicates, null handling, custom objects, and `NavigableSet` operations.
 
 ## 4. Queue
 

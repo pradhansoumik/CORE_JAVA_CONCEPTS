@@ -41,6 +41,7 @@ java HashMapInternalsDemo
 
 - [HashMap buckets, collisions, and equality](examples/01-hashmap-internals/HashMapInternalsDemo.java)
 - [HashSet uniqueness and hashing](examples/02-hashset/HashSetEqualityDemo.java)
+- [HashSet, LinkedHashSet, and TreeSet comparison](examples/02-hashset/SetMasterDemo.java)
 - [LinkedHashMap insertion and access ordering](examples/03-linkedhashmap-lru/LinkedHashMapOrderDemo.java)
 - [LinkedHashMap LRU cache](examples/03-linkedhashmap-lru/LinkedHashMapLruCacheDemo.java)
 - [Concurrent collections](examples/04-concurrent-collections/ConcurrentCollectionsDemo.java)
