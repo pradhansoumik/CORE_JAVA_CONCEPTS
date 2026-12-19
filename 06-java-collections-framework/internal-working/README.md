@@ -3,15 +3,17 @@
 These notes explain one implementation at a time. Start with the concepts overview, then use the relevant deep dive when preparing internals interview questions.
 
 1. [HashMap: internal working and put/get flow](01-hashmap-internal-working-and-flow.md)
-2. [HashSet and LinkedHashSet](06-hashset-internal.md)
-3. [LinkedHashMap and LRU cache](04-linkedhashmap-lru-cache.md)
-4. [ConcurrentHashMap: internal working and flow](02-concurrent-hashmap-internal-working-and-flow.md)
-5. [Hashtable: internal working and legacy comparison](03-hashtable-internal-working-and-flow.md)
-6. [ArrayList and CopyOnWriteArrayList](05-list-implementations.md)
-7. [TreeMap and TreeSet](06-trees-and-sorted-collections.md)
-8. [PriorityQueue](07-priority-queue.md)
-9. [Iterators and fail-fast behavior](08-iterators-and-fail-fast.md)
-10. [Comparable and Comparator](09-comparable-comparator.md)
+2. [HashSet internal working and flow](06-hashset-internal-working-and-flow.md)
+3. [LinkedHashSet internal working and flow](07-linkedhashset-internal-working-and-flow.md)
+4. [TreeSet internal working and flow](08-treeset-internal-working-and-flow.md)
+5. [LinkedHashMap and LRU cache](04-linkedhashmap-lru-cache.md)
+6. [ConcurrentHashMap: internal working and flow](02-concurrent-hashmap-internal-working-and-flow.md)
+7. [Hashtable: internal working and legacy comparison](03-hashtable-internal-working-and-flow.md)
+8. [ArrayList and CopyOnWriteArrayList](05-list-implementations.md)
+9. [TreeMap and TreeSet](06-trees-and-sorted-collections.md)
+10. [PriorityQueue](07-priority-queue.md)
+11. [Iterators and fail-fast behavior](08-iterators-and-fail-fast.md)
+12. [Comparable and Comparator](09-comparable-comparator.md)
 
 ## Source Version
 

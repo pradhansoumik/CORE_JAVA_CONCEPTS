@@ -154,3 +154,11 @@ Since `HashSet` relies on `HashMap` keys, storing **custom objects** (like `Empl
 | **Time Complexity** (`add`/`contains`/`remove`) | $O(1)$ avg | $O(1)$ avg | $O(\log n)$ | 
 | **Thread Safety** | No | No | No | 
 | **When to Use** | Fast uniqueness check; order doesn't matter | Unique elements preserving insertion order | Unique elements kept continuously sorted |
+
+## Real-Life Use Cases
+
+### `HashSet` (Unique, Order Doesn't Matter)
+* **Guest Check-In / Attendance List:** At an event entrance, you only care whether a ticket ID has already been scanned—you don't care what order people arrived in, just fast duplicate detection.
+* **Blocked Users / Spam Filter:** Storing blocked email addresses or phone numbers where the only question is "Is this sender blocked?"
+* **Unique Words in a Document (Spell Checker):** Checking if a word exists in a dictionary—millions of words where instant lookup matters and alphabetical or insertion order isn't needed.
+* **Cricket Squad Selection Pool:** Tracking unique registered player IDs for a local tournament so nobody gets registered twice before teams are formed.

@@ -20,7 +20,7 @@
 - What is the difference between `Collection` and `Map`?
 - Compare `List`, `Set`, `Queue`, and `Map`.
 - When would you choose `ArrayList` over `LinkedList`?
-- When would you choose `HashSet`, `LinkedHashSet`, or `TreeSet`?
+- When would you choose `HashSet`, `LinkedHashSet`, or `TreeSet`? See [HashSet internals](internal-working/06-hashset-internal-working-and-flow.md), [LinkedHashSet internals](internal-working/07-linkedhashset-internal-working-and-flow.md), and [TreeSet internals](internal-working/08-treeset-internal-working-and-flow.md).
 - What factors besides Big-O complexity affect collection choice?
 
 ## HashMap and HashSet Internals
