@@ -2,6 +2,10 @@
 
 Learn how Java represents failures, transfers control, cleans up resources, and preserves useful diagnostic context.
 
+### Reference:
+
+You can also read this topic in LLD section → https://github.com/pradhansoumik/LOW-LEVEL-DESIGN/tree/main/Exceptions-And-Error-Handling
+
 ## Learning Path
 
 1. `Throwable`, `Error`, and `Exception`.

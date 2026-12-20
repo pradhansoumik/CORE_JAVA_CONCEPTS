@@ -15,7 +15,7 @@ These notes explain one implementation at a time. Start with the concepts overvi
 11. [ArrayDeque internal working and flow](10-arraydeque-internal-working-and-flow.md)
 12. [BlockingQueue internal working and flow](11-blockingqueue-internal-working-and-flow.md)
 13. [Iterators and fail-fast behavior](00-iterators-and-fail-fast.md)
-14. [Comparable and Comparator](comparable-comparator.md)
+14. [Comparable and Comparator](12-comparable-comparator.md)
 
 ## Source Version
 

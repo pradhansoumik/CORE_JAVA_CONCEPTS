@@ -4,8 +4,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class CollectionChoiceDemo {
-    public static void main(String[] args) {
+public class CollectionChoiceDemo
+{
+    public static void main(String[] args)
+    {
         List<Employee> employees = new ArrayList<>(List.of(
                 new Employee("Mina", 90000),
                 new Employee("Asha", 110000)));

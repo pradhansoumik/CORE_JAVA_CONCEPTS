@@ -130,7 +130,7 @@ An employee report may sort the same employees by salary for compensation review
 employees.sort(Comparator.comparingInt(Employee::salary).reversed());
 ```
 
-**Interview check:** In a `TreeMap` or `TreeSet`, a comparator result of `0` means the values occupy the same ordering position and are treated as the same key/element. See [Comparator and Comparable](internal-working/comparable-comparator.md).
+**Interview check:** In a `TreeMap` or `TreeSet`, a comparator result of `0` means the values occupy the same ordering position and are treated as the same key/element. See [Comparator and Comparable](internal-working/12-comparable-comparator.md).
 
 ## 6. Comparable
 
@@ -159,7 +159,7 @@ final class Version implements Comparable<Version> {
 }
 ```
 
-See [Comparator and Comparable](internal-working/comparable-comparator.md) for collection behavior and common ordering pitfalls.
+See [Comparator and Comparable](internal-working/12-comparable-comparator.md) for collection behavior and common ordering pitfalls.
 
 ## 7. Other Interview Hotspots
 
