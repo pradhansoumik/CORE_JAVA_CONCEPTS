@@ -56,7 +56,7 @@ studentsById.put(1042, "Samira");
 System.out.println(studentsById.get(1042));
 ```
 
-**Interview focus:** `HashMap` internals, `Hashtable` vs modern map implementations, `ConcurrentHashMap` concurrency, and `LinkedHashMap` insertion/access ordering and LRU cache behavior are major topics. Start with [HashMap internal working and flow](internal-working/01-hashmap-internal-working-and-flow.md), [Hashtable internal working and flow](internal-working/03-hashtable-internal-working-and-flow.md), [ConcurrentHashMap internal working and flow](internal-working/02-concurrent-hashmap-internal-working-and-flow.md), and [LinkedHashMap and LRU cache](internal-working/04-linkedhashmap-lru-cache.md). Run [LinkedHashMapOrderDemo.java](examples/03-linkedhashmap-lru/LinkedHashMapOrderDemo.java) to compare insertion order with access order.
+**Interview focus:** `HashMap` internals, `Hashtable` vs modern map implementations, `ConcurrentHashMap` concurrency, and `LinkedHashMap` insertion/access ordering and LRU cache behavior are major topics. Start with [HashMap internal working and flow](internal-working/01-hashmap-internal-working-and-flow.md), [Hashtable internal working and flow](internal-working/03-hashtable-internal-working-and-flow.md), [ConcurrentHashMap internal working and flow](internal-working/02-concurrent-hashmap-internal-working-and-flow.md), and [LinkedHashMap and LRU cache](internal-working/04-linkedhashmap-lru-cache.md). Run [LinkedHashMapOrderDemo.java](examples/02-linkedhashmap-lru/LinkedHashMapOrderDemo.java) to compare insertion order with access order.
 
 ## 3. Set
 
@@ -84,7 +84,7 @@ System.out.println(registeredEmails.size()); // 1
 
 **Internal-working redirect:** See [HashSet](internal-working/06-hashset-internal-working-and-flow.md), [LinkedHashSet](internal-working/07-linkedhashset-internal-working-and-flow.md), or [TreeSet](internal-working/08-treeset-internal-working-and-flow.md) for Set implementations. Review [TreeMap internals](internal-working/05-treemap-internal-working-and-flow.md) for sorted-key behavior and the [HashMap internal working note](internal-working/01-hashmap-internal-working-and-flow.md) for the `equals()`/`hashCode()` contract.
 
-Run [SetMasterDemo.java](examples/02-hashset/SetMasterDemo.java) to compare `HashSet`, `LinkedHashSet`, and `TreeSet` ordering, duplicates, null handling, custom objects, and `NavigableSet` operations.
+Run [SetMasterDemo.java](examples/03-hashset/SetMasterDemo.java) to compare `HashSet`, `LinkedHashSet`, and `TreeSet` ordering, duplicates, null handling, custom objects, and `NavigableSet` operations.
 
 ## 4. Queue
 
@@ -110,7 +110,7 @@ urgentFirst.add(5);
 System.out.println(urgentFirst.poll()); // 5
 ```
 
-See [PriorityQueueDemo.java](examples/07-priority-queue/PriorityQueueDemo.java) and [QueueMasterDemo.java](examples/07-priority-queue/QueueMasterDemo.java). For internals, read [ArrayDeque internals](internal-working/10-arraydeque-internal-working-and-flow.md), [PriorityQueue internals](internal-working/09-priorityqueue-internal-working-and-flow.md), and [BlockingQueue internals](internal-working/11-blockingqueue-internal-working-and-flow.md).
+See [PriorityQueueDemo.java](examples/04-priority-queue/PriorityQueueDemo.java) and [QueueMasterDemo.java](examples/04-priority-queue/QueueMasterDemo.java). For internals, read [ArrayDeque internals](internal-working/10-arraydeque-internal-working-and-flow.md), [PriorityQueue internals](internal-working/09-priorityqueue-internal-working-and-flow.md), and [BlockingQueue internals](internal-working/11-blockingqueue-internal-working-and-flow.md).
 
 ## 5. Comparator
 
@@ -179,11 +179,11 @@ See [the full hashing contract](internal-working/01-hashmap-internal-working-and
 
 **Why:** It keeps recently requested data available while bounding memory.
 
-**How:** Use access-order `LinkedHashMap` and remove the eldest entry when the maximum size is exceeded. Run [LinkedHashMapOrderDemo.java](examples/03-linkedhashmap-lru/LinkedHashMapOrderDemo.java) to see access-order behavior; this class is not thread-safe by itself.
+**How:** Use access-order `LinkedHashMap` and remove the eldest entry when the maximum size is exceeded. Run [LinkedHashMapOrderDemo.java](examples/02-linkedhashmap-lru/LinkedHashMapOrderDemo.java) to see access-order behavior; this class is not thread-safe by itself.
 
 **Real-life example:** A service caches recently used product details to avoid repeating expensive reads.
 
-See [LinkedHashMap and LRU cache](internal-working/04-linkedhashmap-lru-cache.md), run [LinkedHashMapOrderDemo.java](examples/03-linkedhashmap-lru/LinkedHashMapOrderDemo.java), or run [LinkedHashMapLruCacheDemo.java](examples/03-linkedhashmap-lru/LinkedHashMapLruCacheDemo.java).
+See [LinkedHashMap and LRU cache](internal-working/04-linkedhashmap-lru-cache.md), run [LinkedHashMapOrderDemo.java](examples/02-linkedhashmap-lru/LinkedHashMapOrderDemo.java), or run [LinkedHashMapLruCacheDemo.java](examples/02-linkedhashmap-lru/LinkedHashMapLruCacheDemo.java).
 
 ### Concurrent collections
 **What:** Concurrent collections are designed for safe access by multiple threads, with different consistency and performance trade-offs.
@@ -194,7 +194,7 @@ See [LinkedHashMap and LRU cache](internal-working/04-linkedhashmap-lru-cache.md
 
 **Real-life example:** Multiple request threads can increment shared event counts using `ConcurrentHashMap.merge()`.
 
-See [ConcurrentHashMap internals](internal-working/02-concurrent-hashmap-internal-working-and-flow.md) and run [ConcurrentCollectionsDemo.java](examples/04-concurrent-collections/ConcurrentCollectionsDemo.java).
+See [ConcurrentHashMap internals](internal-working/02-concurrent-hashmap-internal-working-and-flow.md) and run [ConcurrentCollectionsDemo.java](examples/01-hashmap-internals/ConcurrentCollectionsDemo.java).
 
 ## Quick Choice Reminder
 

@@ -40,15 +40,15 @@ java HashMapInternalsDemo
 ```
 
 - [HashMap buckets, collisions, and equality](examples/01-hashmap-internals/HashMapInternalsDemo.java)
-- [HashSet uniqueness and hashing](examples/02-hashset/HashSetEqualityDemo.java)
-- [HashSet, LinkedHashSet, and TreeSet comparison](examples/02-hashset/SetMasterDemo.java)
-- [LinkedHashMap insertion and access ordering](examples/03-linkedhashmap-lru/LinkedHashMapOrderDemo.java)
-- [LinkedHashMap LRU cache](examples/03-linkedhashmap-lru/LinkedHashMapLruCacheDemo.java)
-- [Concurrent collections](examples/04-concurrent-collections/ConcurrentCollectionsDemo.java)
+- [HashSet uniqueness and hashing](examples/03-hashset/HashSetEqualityDemo.java)
+- [HashSet, LinkedHashSet, and TreeSet comparison](examples/03-hashset/SetMasterDemo.java)
+- [LinkedHashMap insertion and access ordering](examples/02-linkedhashmap-lru/LinkedHashMapOrderDemo.java)
+- [LinkedHashMap LRU cache](examples/02-linkedhashmap-lru/LinkedHashMapLruCacheDemo.java)
+- [Concurrent collections](examples/01-hashmap-internals/ConcurrentCollectionsDemo.java)
 - [Collection choice and ordering](examples/05-choice-and-ordering/CollectionChoiceDemo.java)
-- [List.of vs Arrays.asList](examples/06-list-factories/ListFactoriesDemo.java)
-- [PriorityQueue ordering](examples/07-priority-queue/PriorityQueueDemo.java)
-- [ArrayDeque, PriorityQueue, and BlockingQueue comparison](examples/07-priority-queue/QueueMasterDemo.java)
+- [List.of vs Arrays.asList](examples/00-list-factories/ListFactoriesDemo.java)
+- [PriorityQueue ordering](examples/04-priority-queue/PriorityQueueDemo.java)
+- [ArrayDeque, PriorityQueue, and BlockingQueue comparison](examples/04-priority-queue/QueueMasterDemo.java)
 
 ## Interview Focus
 

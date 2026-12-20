@@ -162,7 +162,7 @@ list2.set(1, "X"); // Throws UnsupportedOperationException
 - Use `Arrays.asList()` when existing values must be updated and resizing is unnecessary.
 - Use `List.of()` when immutable, fixed, and null-free data is required.
 
-See [ListFactoriesDemo.java](../examples/06-list-factories/ListFactoriesDemo.java).
+See [ListFactoriesDemo.java](../examples/00-list-factories/ListFactoriesDemo.java).
 
 ---
 

@@ -1,5 +1,6 @@
 import java.util.HashMap;
 import java.util.Map;
+import java.util.TreeMap;
 
 public class HashMapExample {
     public static void main(String[] args)
@@ -69,5 +70,18 @@ public class HashMapExample {
         System.out.println(map2.get("Carrot"));//null even we change the data type
         System.out.println(map1.get(0));//null
         System.out.println(map.get("1"));//null
+
+        /**
+         * TreeMap Example
+         */
+        TreeMap<Integer, String> treeMap = new TreeMap<>();
+
+        treeMap.put(25,"Entry 25");
+        treeMap.put(30,"Entry 30");
+        treeMap.put(15,"Entry 15");
+        treeMap.put(25,"Entry 25 updated");
+
+        treeMap.forEach((key,value)-> System.out.println(key +" : "+value));
+
     }
 }

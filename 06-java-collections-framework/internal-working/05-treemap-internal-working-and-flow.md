@@ -65,7 +65,7 @@ map.put(30, "Thirty");
 * **`null` values:** **Allowed** (multiple entries can have `null` values).
 * **Custom objects:** Keys must implement `Comparable` or you must pass a `Comparator` to the `TreeMap` constructor; otherwise `put()` throws `ClassCastException`.
 
-## 3. Red-Black Tree Rules (Why It Stays $O(\log n)$)
+## 3. Red-Black Tree Rules (Why It Stays $O(log n)$)
 
 A plain Binary Search Tree can degrade into a linked list ($O(n)$) if keys are inserted in sorted order (e.g., `1, 2, 3, 4, 5`). `TreeMap` prevents this by enforcing Red-Black Tree invariants:
 
