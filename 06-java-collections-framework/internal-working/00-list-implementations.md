@@ -163,3 +163,157 @@ list2.set(1, "X"); // Throws UnsupportedOperationException
 - Use `List.of()` when immutable, fixed, and null-free data is required.
 
 See [ListFactoriesDemo.java](../examples/06-list-factories/ListFactoriesDemo.java).
+
+---
+
+## 🔍 `ArrayList` Internal Resizing (`grow()`)
+
+* **Lazy allocation:** `new ArrayList<>()` starts with an empty array (`DEFAULTCAPACITY_EMPTY_ELEMENTDATA`, length `0`). It allocates the **default capacity of `10`** only when the **first element** is added.
+* **Growth factor (1.5x):** Whenever `size == elementData.length`, `grow()` increases capacity by **50%**:
+  ```java
+  int newCapacity = oldCapacity + (oldCapacity >> 1); // 10 -> 15 -> 22 -> 33 -> ...
+  ```
+* **Performance tip:** If you know the approximate size ahead of time (e.g., 10,000 items), pass it to the constructor `new ArrayList<>(10_000)` to avoid repeated `Arrays.copyOf()` reallocations.
+
+---
+
+## 🔗 `LinkedList` Internals
+
+### Source Checked
+Oracle JDK 17.0.9: `java.base/java/util/LinkedList.java`.
+
+### ✅ What It Is
+- A **doubly-linked list** implementation that implements **both `List<E>` and `Deque<E>`**.
+- Stores elements in separate `Node<E>` objects scattered across heap memory—**no contiguous backing array**.
+- Not thread-safe and **allows `null` values and duplicates**.
+- Maintains insertion order.
+
+### 🧱 Internal Structure (ASCII Diagram)
+
+```text
+  first                                                        last
+    │                                                            │
+    ▼                                                            ▼
+┌───────────────────┐     ┌───────────────────┐     ┌───────────────────┐
+│ prev: null        │◄────┤ prev              │◄────┤ prev              │
+│ item: "A"         │     │ item: "B"         │     │ item: "C"         │
+│ next              ├────►│ next              ├────►│ next: null        │
+└───────────────────┘     └───────────────────┘     └───────────────────┘
+```
+
+### 💻 Core Internal Code (`LinkedList.java`)
+
+#### 1. Fields & `Node<E>` Inner Class
+```java
+transient int size = 0;
+transient Node<E> first; // Head pointer
+transient Node<E> last;  // Tail pointer
+
+private static class Node<E> {
+    E item;
+    Node<E> next;
+    Node<E> prev;
+
+    Node(Node<E> prev, E element, Node<E> next) {
+        this.item = element;
+        this.next = next;
+        this.prev = prev;
+    }
+}
+```
+
+#### 2. Appending at the End: `add(E e)` → `linkLast(E e)` — $O(1)$
+```java
+public boolean add(E e) {
+    linkLast(e);
+    return true;
+}
+
+void linkLast(E e) {
+    final Node<E> l = last;
+    final Node<E> newNode = new Node<>(l, e, null);
+    last = newNode;
+    if (l == null)
+        first = newNode; // List was empty
+    else
+        l.next = newNode;
+    size++;
+    modCount++;
+}
+```
+
+#### 3. Indexed Lookup: `get(int index)` → `node(int index)` — $O(n)$
+`LinkedList` optimizes traversal by checking whether `index` is in the **first half** or **second half** of the list:
+```java
+public E get(int index) {
+    checkElementIndex(index);
+    return node(index).item;
+}
+
+Node<E> node(int index) {
+    // Compare index with size / 2 (size >> 1)
+    if (index < (size >> 1)) {
+        Node<E> x = first;
+        for (int i = 0; i < index; i++)
+            x = x.next;      // Walk forward from head
+        return x;
+    } else {
+        Node<E> x = last;
+        for (int i = size - 1; i > index; i--)
+            x = x.prev;      // Walk backward from tail
+        return x;
+    }
+}
+```
+> **Note:** Even with bidirectional traversal, worst-case lookup is still $O(n/2) = O(n)$—which is why `LinkedList` does **not** implement the `RandomAccess` marker interface.
+
+#### 4. Removal: `unlink(Node<E> x)` — $O(1)$ (once node reference is known)
+```java
+E unlink(Node<E> x) {
+    final E element = x.item;
+    final Node<E> next = x.next;
+    final Node<E> prev = x.prev;
+
+    if (prev == null) {
+        first = next;        // Removing head
+    } else {
+        prev.next = next;
+        x.prev = null;
+    }
+
+    if (next == null) {
+        last = prev;         // Removing tail
+    } else {
+        next.prev = prev;
+        x.next = null;
+    }
+
+    x.item = null;           // Help GC
+    size--;
+    modCount++;
+    return element;
+}
+```
+
+### 🧠 Key Features & Performance Trap
+- **Memory Overhead:** Every single element allocates a `Node` object (object header + 3 references: `item`, `prev`, `next`), using roughly **4–6× more memory** than `ArrayList`.
+- **Poor CPU Cache Locality:** Nodes live at random heap addresses, causing frequent CPU cache misses during iteration.
+- **Hidden Cost of `add(index, e)` / `remove(index)`:** Relinking pointers is $O(1)$, **but finding the index first via `node(index)` is $O(n)$**.
+
+### 🎯 Real-Life Use Cases
+- **`ArrayList`:** API response DTOs, paginated database query results, caching lookup lists where indexed reads dominate.
+- **`CopyOnWriteArrayList`:** Event listeners / observer lists, application feature flags, routing/config registries read by every HTTP thread and updated rarely.
+- **`LinkedList`:** Music playlist / browser back-forward navigation, undo/redo history, or pure `Queue`/`Deque` usage that explicitly requires `null` elements (otherwise prefer **`ArrayDeque`**, which is faster and more memory-efficient).
+
+### ⚖️ `ArrayList` vs `LinkedList`
+
+| Feature | `ArrayList` | `LinkedList` |
+| :--- | :--- | :--- |
+| **Internal Structure** | Resizable `Object[]` | Doubly-linked `Node<E>` |
+| **`get(index)`** | $O(1)$ | $O(n)$ |
+| **`add(e)` (at end)** | Amortized $O(1)$ | $O(1)$ |
+| **`addFirst()` / `removeFirst()`** | $O(n)$ (shifts array) | $O(1)$ (relinks pointers) |
+| **`RandomAccess` Marker** | Yes | No |
+| **Memory per Element** | Low (1 reference slot) | High (`Node` + `prev` + `next` + `item`) |
+| **Cache Locality** | High (contiguous memory) | Low (scattered heap nodes) |
+| **Interfaces** | `List` | `List` + `Deque` |
