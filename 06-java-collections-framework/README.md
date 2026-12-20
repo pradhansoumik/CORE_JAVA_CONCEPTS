@@ -17,6 +17,7 @@ Java Collections is a major interview topic. Focus on choosing the right structu
 
 - [Concept guide](concepts.md)
 - [Internal working notes](internal-working/README.md): focused files for `HashMap`, `Hashtable`, `HashSet`, `LinkedHashSet`, `TreeSet`, `LinkedHashMap`, `ConcurrentHashMap`, `ArrayDeque`, `PriorityQueue`, `BlockingQueue`, list implementations, iterators, and ordering.
+- [Java Collections one-page interview cheat sheet](internal-working/java_collections_interview_cheat_sheet.md)
 - [Interview questions](interview-questions.md)
 - [Scenario-based questions](scenario-based/)
 - [Scenario template](../templates/SCENARIO_TEMPLATE.md)

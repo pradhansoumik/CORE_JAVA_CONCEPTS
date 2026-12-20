@@ -208,3 +208,5 @@ Need a custom ordering?              -> Comparator
 Need one natural ordering?           -> Comparable
 Need concurrent access?              -> concurrent collection, chosen by workload
 ```
+
+For a compact comparison of backing structures, ordering, null rules, thread safety, iterators, and complexity, use the [Java Collections one-page interview cheat sheet](internal-working/java_collections_interview_cheat_sheet.md).

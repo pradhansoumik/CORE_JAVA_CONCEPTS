@@ -88,3 +88,7 @@
 - Explain natural ordering with `Comparable` and custom ordering with `Comparator`.
 - How does a `Comparator` differ from `Comparable` for multiple sorting requirements?
 - Why can a comparator returning `0` make two objects have the same map key?
+
+## Interview Revision
+
+Use the [Java Collections one-page interview cheat sheet](internal-working/java_collections_interview_cheat_sheet.md) for a compact review of Map, Set, Queue, List, iterator, null, thread-safety, and complexity comparisons.

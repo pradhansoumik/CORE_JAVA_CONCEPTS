@@ -23,7 +23,7 @@ Use **JDK 17** for baseline examples unless a topic explicitly covers a newer re
 | 03 | OOP Concepts | Core | ✅ Done |
 | 04 | Exception Handling | Core | ✅ Done |
 | 05 | Generics | Core | ✅ Done |
-| 06 | Java Collections Framework | Core | [ ] Not started |
+| 06 | Java Collections Framework | Core | ✅ Done |
 | 07 | Java 8 Features: Lambdas, Functional Interfaces, Optional, and Streams | Core | [ ] Not started |
 | 08 | JVM, Memory Management, and Garbage Collection | Core | [ ] Not started |
 | 09 | Multithreading and Concurrency | Senior focus | [ ] Not started |
