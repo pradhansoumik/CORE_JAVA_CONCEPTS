@@ -58,6 +58,29 @@ pq.offer(30); pq.offer(10); pq.offer(20); pq.offer(50); pq.offer(40);
 
 ## 2. Behind-the-Scenes Execution Flow & Internal Code
 
+### `offer()` and `poll()` Flow
+
+```mermaid
+flowchart TD
+    A[offer value] --> B[Append at array end]
+    B --> C[Sift up: compare with parent]
+    C -->|higher priority| D[Move parent down]
+    C -->|correct position| E[Stop]
+    F[poll root] --> G[Save root result]
+    G --> H[Move last element to root]
+    H --> I[Sift down: compare children]
+    I -->|child has higher priority| J[Move child up]
+    I -->|heap restored| K[Stop]
+```
+
+- `peek()` reads the root in $O(1)$.
+- `offer()` and `poll()` take $O(\log n)$.
+- Iteration does not promise sorted order; repeatedly polling yields priority order.
+- A `Comparator` controls what “higher priority” means.
+
+> Use it for task scheduling, Dijkstra's algorithm, top-N problems, and dispatching work by urgency.
+
+
 ### A. `offer(e)` / `add(e)` — Insertion via `siftUp()` ($O(\log n)$)
 
 1. If `e == null`, throws **`NullPointerException`** (no `null` elements allowed).

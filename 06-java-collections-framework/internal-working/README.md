@@ -11,7 +11,7 @@ These notes explain one implementation at a time. Start with the concepts overvi
 7. [Hashtable: internal working and legacy comparison](03-hashtable-internal-working-and-flow.md)
 8. [ArrayList and CopyOnWriteArrayList](00-list-implementations.md)
 9. [TreeMap internal working and flow](05-treemap-internal-working-and-flow.md)
-10. [PriorityQueue](09-priority-queue.md)
+10. [PriorityQueue internal working and flow](09-priorityqueue-internal-working-and-flow.md)
 11. [Iterators and fail-fast behavior](00-iterators-and-fail-fast.md)
 12. [Comparable and Comparator](10-comparable-comparator.md)
 

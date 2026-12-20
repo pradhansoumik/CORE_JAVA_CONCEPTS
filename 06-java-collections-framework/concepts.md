@@ -110,7 +110,7 @@ urgentFirst.add(5);
 System.out.println(urgentFirst.poll()); // 5
 ```
 
-See [PriorityQueueDemo.java](examples/07-priority-queue/PriorityQueueDemo.java) and [PriorityQueue internals](internal-working/09-priority-queue.md).
+See [PriorityQueueDemo.java](examples/07-priority-queue/PriorityQueueDemo.java) and [PriorityQueue internals](internal-working/09-priorityqueue-internal-working-and-flow.md).
 
 ## 5. Comparator
 

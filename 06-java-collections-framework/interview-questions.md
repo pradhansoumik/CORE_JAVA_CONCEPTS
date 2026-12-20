@@ -79,7 +79,7 @@
 - Compare `Arrays.asList()` and `List.of()`.
 - Why is `ArrayList` fail-fast while `CopyOnWriteArrayList` uses snapshots?
 - Why is `CopyOnWriteArrayList` suitable for read-heavy, write-rare workloads?
-- What is the difference between a FIFO `Queue` and a `PriorityQueue`?
+- What is the difference between a FIFO `Queue` and a `PriorityQueue`? See [PriorityQueue internals](internal-working/09-priorityqueue-internal-working-and-flow.md).
 - Give real-world uses for a `PriorityQueue`.
 
 ## TreeMap and Sorting
