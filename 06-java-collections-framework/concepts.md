@@ -29,7 +29,7 @@ System.out.println(playlist.get(1));
 
 **Related interview point:** `Arrays.asList()` creates a fixed-size, array-backed list: `set()` works, but adding/removing does not. `List.of()` creates an unmodifiable list and rejects `null`.
 
-**Internal-working redirect:** Full `ArrayList`, `CopyOnWriteArrayList`, `Arrays.asList()`, `List.of()`, fail-fast iterator, and snapshot details are in [List implementations](internal-working/05-list-implementations.md).
+**Internal-working redirect:** Full `ArrayList`, `CopyOnWriteArrayList`, `Arrays.asList()`, `List.of()`, fail-fast iterator, and snapshot details are in [List implementations](internal-working/00-list-implementations.md).
 
 ## 2. Map
 
@@ -110,7 +110,7 @@ urgentFirst.add(5);
 System.out.println(urgentFirst.poll()); // 5
 ```
 
-See [PriorityQueueDemo.java](examples/07-priority-queue/PriorityQueueDemo.java) and [PriorityQueue internals](internal-working/07-priority-queue.md).
+See [PriorityQueueDemo.java](examples/07-priority-queue/PriorityQueueDemo.java) and [PriorityQueue internals](internal-working/09-priority-queue.md).
 
 ## 5. Comparator
 
@@ -130,7 +130,7 @@ An employee report may sort the same employees by salary for compensation review
 employees.sort(Comparator.comparingInt(Employee::salary).reversed());
 ```
 
-**Interview check:** In a `TreeMap` or `TreeSet`, a comparator result of `0` means the values occupy the same ordering position and are treated as the same key/element. See [Comparator and Comparable](internal-working/09-comparable-comparator.md).
+**Interview check:** In a `TreeMap` or `TreeSet`, a comparator result of `0` means the values occupy the same ordering position and are treated as the same key/element. See [Comparator and Comparable](internal-working/10-comparable-comparator.md).
 
 ## 6. Comparable
 
@@ -159,7 +159,7 @@ final class Version implements Comparable<Version> {
 }
 ```
 
-See [Comparator and Comparable](internal-working/09-comparable-comparator.md) for collection behavior and common ordering pitfalls.
+See [Comparator and Comparable](internal-working/10-comparable-comparator.md) for collection behavior and common ordering pitfalls.
 
 ## 7. Other Interview Hotspots
 
