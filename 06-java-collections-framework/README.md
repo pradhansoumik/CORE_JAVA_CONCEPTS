@@ -16,7 +16,7 @@ Java Collections is a major interview topic. Focus on choosing the right structu
 ## Study Files
 
 - [Concept guide](concepts.md)
-- [Internal working notes](internal-working/README.md): focused files for `HashMap`, `Hashtable`, `HashSet`, `LinkedHashSet`, `TreeSet`, `LinkedHashMap`, `ConcurrentHashMap`, list implementations, trees, priority queues, iterators, and ordering.
+- [Internal working notes](internal-working/README.md): focused files for `HashMap`, `Hashtable`, `HashSet`, `LinkedHashSet`, `TreeSet`, `LinkedHashMap`, `ConcurrentHashMap`, `ArrayDeque`, `PriorityQueue`, `BlockingQueue`, list implementations, iterators, and ordering.
 - [Interview questions](interview-questions.md)
 - [Scenario-based questions](scenario-based/)
 - [Scenario template](../templates/SCENARIO_TEMPLATE.md)
@@ -48,6 +48,7 @@ java HashMapInternalsDemo
 - [Collection choice and ordering](examples/05-choice-and-ordering/CollectionChoiceDemo.java)
 - [List.of vs Arrays.asList](examples/06-list-factories/ListFactoriesDemo.java)
 - [PriorityQueue ordering](examples/07-priority-queue/PriorityQueueDemo.java)
+- [ArrayDeque, PriorityQueue, and BlockingQueue comparison](examples/07-priority-queue/QueueMasterDemo.java)
 
 ## Interview Focus
 

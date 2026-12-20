@@ -110,7 +110,7 @@ urgentFirst.add(5);
 System.out.println(urgentFirst.poll()); // 5
 ```
 
-See [PriorityQueueDemo.java](examples/07-priority-queue/PriorityQueueDemo.java) and [PriorityQueue internals](internal-working/09-priorityqueue-internal-working-and-flow.md).
+See [PriorityQueueDemo.java](examples/07-priority-queue/PriorityQueueDemo.java) and [QueueMasterDemo.java](examples/07-priority-queue/QueueMasterDemo.java). For internals, read [ArrayDeque internals](internal-working/10-arraydeque-internal-working-and-flow.md), [PriorityQueue internals](internal-working/09-priorityqueue-internal-working-and-flow.md), and [BlockingQueue internals](internal-working/11-blockingqueue-internal-working-and-flow.md).
 
 ## 5. Comparator
 
@@ -130,7 +130,7 @@ An employee report may sort the same employees by salary for compensation review
 employees.sort(Comparator.comparingInt(Employee::salary).reversed());
 ```
 
-**Interview check:** In a `TreeMap` or `TreeSet`, a comparator result of `0` means the values occupy the same ordering position and are treated as the same key/element. See [Comparator and Comparable](internal-working/10-comparable-comparator.md).
+**Interview check:** In a `TreeMap` or `TreeSet`, a comparator result of `0` means the values occupy the same ordering position and are treated as the same key/element. See [Comparator and Comparable](internal-working/comparable-comparator.md).
 
 ## 6. Comparable
 
@@ -159,7 +159,7 @@ final class Version implements Comparable<Version> {
 }
 ```
 
-See [Comparator and Comparable](internal-working/10-comparable-comparator.md) for collection behavior and common ordering pitfalls.
+See [Comparator and Comparable](internal-working/comparable-comparator.md) for collection behavior and common ordering pitfalls.
 
 ## 7. Other Interview Hotspots
 
@@ -190,7 +190,7 @@ See [LinkedHashMap and LRU cache](internal-working/04-linkedhashmap-lru-cache.md
 
 **Why:** A regular `HashMap` or `ArrayList` does not become thread-safe merely because several threads share it.
 
-**How:** Choose `ConcurrentHashMap` for concurrent key-value access, `CopyOnWriteArrayList` for read-heavy/rare-write lists, or a suitable `BlockingQueue` for producer-consumer handoff. Use atomic operations such as `merge()` instead of check-then-act sequences.
+**How:** Choose `ConcurrentHashMap` for concurrent key-value access, `CopyOnWriteArrayList` for read-heavy/rare-write lists, or a suitable [`BlockingQueue`](internal-working/11-blockingqueue-internal-working-and-flow.md) for producer-consumer handoff. Use atomic operations such as `merge()` instead of check-then-act sequences.
 
 **Real-life example:** Multiple request threads can increment shared event counts using `ConcurrentHashMap.merge()`.
 

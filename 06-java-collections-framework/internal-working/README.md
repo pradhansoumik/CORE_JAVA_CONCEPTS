@@ -12,8 +12,10 @@ These notes explain one implementation at a time. Start with the concepts overvi
 8. [ArrayList and CopyOnWriteArrayList](00-list-implementations.md)
 9. [TreeMap internal working and flow](05-treemap-internal-working-and-flow.md)
 10. [PriorityQueue internal working and flow](09-priorityqueue-internal-working-and-flow.md)
-11. [Iterators and fail-fast behavior](00-iterators-and-fail-fast.md)
-12. [Comparable and Comparator](10-comparable-comparator.md)
+11. [ArrayDeque internal working and flow](10-arraydeque-internal-working-and-flow.md)
+12. [BlockingQueue internal working and flow](11-blockingqueue-internal-working-and-flow.md)
+13. [Iterators and fail-fast behavior](00-iterators-and-fail-fast.md)
+14. [Comparable and Comparator](comparable-comparator.md)
 
 ## Source Version
 
