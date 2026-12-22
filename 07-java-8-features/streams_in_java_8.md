@@ -33,6 +33,7 @@
   │        Final Output         │  <-- Stream is now CLOSED / CONSUMED
   └─────────────────────────────┘
 
+
 ```
 
 ### Traditional Loop vs. Stream Example
@@ -54,6 +55,7 @@ long output = salaryList.stream()
                         .filter((Integer sal) -> sal > 3000)
                         .count();
 System.out.println("Total Employee with salary > 3000: " + output); // 3
+
 
 ```
 
@@ -79,6 +81,7 @@ Stream<Integer> streamFromBuilder = streamBuilder.build();
 // 5. From Stream.iterate() (Infinite stream — always pair with limit!)
 Stream<Integer> streamFromIterate = Stream.iterate(1000, (Integer n) -> n + 5000).limit(5);
 // Produces: 1000, 6000, 11000, 16000, 21000
+
 
 ```
 
@@ -157,7 +160,119 @@ int[] numberArray = strNums.stream()
         .toArray();
 // Output: [2, 1, 4, 7]
 
+
 ```
+
+### `map()` versus `flatMap()`
+
+#### 1. Core Concept
+- **`map(Function<T, R>)` — One-to-One (1 → 1):** Transforms each element into **exactly one** result. The output stream always has the **same number of elements** as the input stream.
+- **`flatMap(Function<T, Stream<R>>)` — One-to-Many + Flatten (1 → 0..N):** Transforms each element into a **Stream** (which can be empty, have 1 element, or have many), and then **flattens** all those nested streams into a **single flat stream**.
+
+#### 2. Visual Mental Model (ASCII Diagram)
+
+```text
+map()  [1 -> 1]
+Input:   [ "core java",   "stream api" ]
+               │               │
+         split(" ")      split(" ")
+               ▼               ▼
+Output:  [ String[]{"core","java"},  String[]{"stream","api"} ]  <-- Stream<String[]> (Nested!)
+
+flatMap()  [1 -> 0..N, then flatten]
+Input:   [ "core java",   "stream api" ]
+               │               │
+    Arrays.stream(split)  Arrays.stream(split)
+               ▼               ▼
+Nested:  [ Stream("core","java"),  Stream("stream","api") ]
+               └───────────────┬──────────────┘
+                          Flatten
+                               ▼
+Output:  [ "core", "java", "stream", "api" ]                     <-- Stream<String> (Flat!)
+```
+
+#### 3. Code Examples
+
+##### A. Classic Tokenization (`map` vs `flatMap`)
+```java
+List<String> lines = Arrays.asList("core java", "stream api");
+
+// ❌ Using map(): produces a Stream of String[] (nested)
+List<String[]> mapped = lines.stream()
+        .map(line -> line.split(" "))
+        .collect(Collectors.toList());
+// [[core, java], [stream, api]]
+
+// ✅ Using flatMap(): flattens into a single Stream<String>
+List<String> flattened = lines.stream()
+        .flatMap(line -> Arrays.stream(line.split(" ")))
+        .collect(Collectors.toList());
+// [core, java, stream, api]
+```
+
+##### B. Nested Collections (`List<List<T>>` → `List<T>`)
+```java
+List<List<Integer>> matrix = List.of(
+        List.of(1, 2),
+        List.of(3, 4),
+        List.of() // empty list disappears cleanly!
+);
+
+List<Integer> flatNumbers = matrix.stream()
+        .flatMap(Collection::stream)
+        .collect(Collectors.toList());
+// [1, 2, 3, 4]
+```
+
+##### C. Filtering Out Empty / Null Results (`1 -> 0 or 1`)
+Since `flatMap` allows **0 outputs** per input, it is great for cleanly unwrapping `Optional`s or dropping empty values in Java 8 (before `Optional.stream()` arrived in Java 9):
+```java
+List<Optional<String>> maybeNames = List.of(
+        Optional.of("Asha"),
+        Optional.empty(),
+        Optional.of("Mina")
+);
+
+List<String> names = maybeNames.stream()
+        .flatMap(opt -> opt.map(Stream::of).orElseGet(Stream::empty))
+        .collect(Collectors.toList());
+// [Asha, Mina]
+```
+
+#### 4. Real-Life Use Cases
+
+| Scenario | Operation | Why? |
+| :--- | :--- | :--- |
+| Extract email address from each `User` | `map(User::getEmail)` | 1 `User` → 1 `String` |
+| Extract all ordered `Item`s from a list of `Order`s | `flatMap(o -> o.getItems().stream())` | 1 `Order` → many `Item`s |
+| Extract unique tags from a list of blog `Post`s | `flatMap(p -> p.getTags().stream()).distinct()` | 1 `Post` → 0..N tags |
+| Convert DTOs to Entities | `map(this::toEntity)` | 1 DTO → 1 Entity |
+| Collect all phone numbers across a `List<Customer>` | `flatMap(c -> c.getPhones().stream())` | 1 `Customer` → 0..N phone numbers |
+
+#### 5. Common Interview Traps
+
+1. **Method Signatures:**
+   - `map`: `Stream<R> map(Function<? super T, ? extends R> mapper)`
+   - `flatMap`: `Stream<R> flatMap(Function<? super T, ? extends Stream<? extends R>> mapper)`
+   - Returning a non-`Stream` inside `flatMap` is a **compilation error**.
+2. **Same Concept Exists on `Optional<T>` & `CompletableFuture<T>`:**
+   - `Optional.map()` wraps the return value in another `Optional` (can create `Optional<Optional<T>>`).
+   - `Optional.flatMap()` expects the mapper to return `Optional<U>` and avoids double wrapping.
+3. **Null Stream Trap:**
+   - If the lambda passed to `flatMap` returns `null` (e.g., `order -> order.getItems() == null ? null : ...`), it produces an **empty stream** in JDK 8+. Returning `Stream.empty()` explicitly is clearer and avoids confusion.
+4. **Element Count:**
+   - `map()` **preserves** stream size (`input.size() == output.size()`).
+   - `flatMap()` can **shrink** (empty inner streams), **preserve**, or **expand** the stream size.
+
+#### 6. Quick Comparison Table
+
+| Feature | `map()` | `flatMap()` |
+| :--- | :--- | :--- |
+| **Transformation** | One-to-One (`1 -> 1`) | One-to-Many + Flatten (`1 -> 0..N`) |
+| **Return Type of Mapper** | Any value `R` | A `Stream<R>` |
+| **Output Structure** | Can be nested (`Stream<List<T>>`) | Always flat (`Stream<T>`) |
+| **Element Count** | Same as input | Less than, equal to, or greater than input |
+| **Primary Purpose** | Transform each element | Flatten nested structures & transform |
 
 ## 4. Why Intermediate Operations Are Called "Lazy" & Execution Sequence
 
@@ -341,22 +456,22 @@ numbers.parallelStream()
 
 ### ✅ When to Use Parallel Streams
 
-| Scenario | Why It’s a Good Fit |
-| :--- | :--- |
-| **Large datasets** | Thread overhead is amortized over many elements |
-| **CPU-bound tasks** | Heavy computation benefits from multi-core execution |
-| **Stateless operations** | No shared mutable state = safe parallelism |
-| **No strict ordering needed** | Parallel streams don’t guarantee order |
+| Scenario | Why It’s a Good Fit | 
+| ----- | ----- | 
+| **Large datasets** | Thread overhead is amortized over many elements | 
+| **CPU-bound tasks** | Heavy computation benefits from multi-core execution | 
+| **Stateless operations** | No shared mutable state = safe parallelism | 
+| **No strict ordering needed** | Parallel streams don’t guarantee order | 
 
 ### ⚠️ When to Avoid Parallel Streams
 
-| Scenario | Why It’s Risky |
-| :--- | :--- |
-| **Small datasets** | Thread overhead outweighs gains |
-| **IO-bound tasks** | Threads spend time waiting, not computing |
-| **Stateful operations** | Can lead to race conditions or bugs |
-| **Synchronized blocks** | Causes contention and poor performance |
-| **Web or UI threads** | Not safe unless explicitly managed |
+| Scenario | Why It’s Risky | 
+| ----- | ----- | 
+| **Small datasets** | Thread overhead outweighs gains | 
+| **IO-bound tasks** | Threads spend time waiting, not computing | 
+| **Stateful operations** | Can lead to race conditions or bugs | 
+| **Synchronized blocks** | Causes contention and poor performance | 
+| **Web or UI threads** | Not safe unless explicitly managed | 
 
 ### When to Be Careful With Parallel Streams
 
