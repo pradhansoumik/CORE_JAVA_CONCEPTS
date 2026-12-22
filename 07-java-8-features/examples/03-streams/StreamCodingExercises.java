@@ -8,8 +8,10 @@ import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
-public class StreamCodingExercises {
-    public static void main(String[] args) {
+public class StreamCodingExercises
+{
+    public static void main(String[] args)
+    {
         List<String> words = Arrays.asList(
                 "Java", "Python", "C", "Java", "C++", "Python", "Go", "Rust", "C");
         List<Employee> employees = Arrays.asList(

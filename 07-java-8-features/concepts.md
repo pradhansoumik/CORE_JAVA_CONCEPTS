@@ -126,6 +126,8 @@ Interview shortcut: if the fallback is cheap and already available, `orElse` is 
 
 ## 3. Streams
 
+> For a dedicated visual and example-driven guide, see [Streams API in Java 8](streams_in_java_8.md).
+
 A Stream is a one-use description of a computation over elements. It does not store data and is not a collection. The source might be a collection, array, generated sequence, or I/O resource.
 
 ```text
