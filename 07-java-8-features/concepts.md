@@ -6,7 +6,7 @@ Java 8 introduced lambdas, functional interfaces, Streams, `Optional`, and a mod
 
 ### The target-type idea
 
-A lambda has no standalone method signature until Java knows the functional-interface type expected at that location. A functional interface has exactly one abstract method (SAM: single abstract method); it may also contain default and static methods.
+A lambda has no standalone method signature until Java knows the functional-interface type expected at that location. A functional interface has exactly one abstract method (SAM: single abstract method). It may contain default and static methods, plus private instance and private static helper methods starting with Java 9. Methods declared in `Object`, such as `equals()`, `hashCode()`, and `toString()`, do not count against the single abstract-method requirement. Java 8 supports default and static interface methods, but not private interface methods.
 
 ```java
 Predicate<String> isJava = text -> "Java".equals(text);
