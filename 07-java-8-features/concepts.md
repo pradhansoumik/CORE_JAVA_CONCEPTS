@@ -14,18 +14,50 @@ Predicate<String> isJava = text -> "Java".equals(text);
 
 The target type tells the compiler that the lambda implements `Predicate<String>.test(String)` and returns a `boolean`. `@FunctionalInterface` is optional but asks the compiler to check that the interface continues to have one abstract method.
 
-### Standard functional interfaces
+### Standard `java.util.function` interfaces
 
-| Interface | Abstract method shape | Typical purpose |
-|---|---|---|
-| `Predicate<T>` | `T -> boolean` | Test a condition; use with `filter` |
-| `Function<T, R>` | `T -> R` | Transform a value; use with `map` |
-| `Consumer<T>` | `T -> void` | Perform an action; use with `forEach` |
-| `Supplier<T>` | `() -> T` | Lazily provide a value |
-| `UnaryOperator<T>` | `T -> T` | Transform a value without changing its type |
-| `BinaryOperator<T>` | `(T, T) -> T` | Combine two values of the same type |
+The JDK's `java.util.function` package contains 43 standard interfaces. The first six are the general-purpose generic forms; the other families add two inputs or specialize primitive values to avoid boxing and unboxing.
 
-Prefer the standard interfaces when they describe the operation. For example, a `Predicate<Employee>` can represent the rule “employee belongs to IT,” and then be passed to `filter`.
+#### Generic forms
+
+| Interface | Abstract method | Abstract method shape | Typical purpose |
+|---|---|---|---|
+| `Predicate<T>` | `boolean test(T value)` | `T -> boolean` | Test a condition; use with `filter` |
+| `Function<T, R>` | `R apply(T value)` | `T -> R` | Transform a value; use with `map` |
+| `Consumer<T>` | `void accept(T value)` | `T -> void` | Perform an action; use with `forEach` |
+| `Supplier<T>` | `T get()` | `() -> T` | Provide a value |
+| `UnaryOperator<T>` | `T apply(T value)` | `T -> T` | Transform a value without changing its type |
+| `BinaryOperator<T>` | `T apply(T left, T right)` | `(T, T) -> T` | Combine two values of the same type |
+
+#### Two-input forms
+
+| Interface | Abstract method | Abstract method shape | Typical purpose |
+|---|---|---|---|
+| `BiPredicate<T, U>` | `boolean test(T first, U second)` | `(T, U) -> boolean` | Test a relationship between two values |
+| `BiFunction<T, U, R>` | `R apply(T first, U second)` | `(T, U) -> R` | Transform two inputs into a result |
+| `BiConsumer<T, U>` | `void accept(T first, U second)` | `(T, U) -> void` | Perform an action using two inputs |
+
+#### Primitive-specialized forms
+
+Primitive specializations use `int`, `long`, or `double` directly. This avoids wrapper allocation and unboxing in APIs such as numeric Stream pipelines. `BooleanSupplier` is the boolean-returning supplier; Java does not provide boolean versions of every numeric specialization.
+
+| Family | Interfaces | Abstract method name and signature | Abstract method shape |
+|---|---|---|---|
+| Boolean supplier | `BooleanSupplier` | `boolean getAsBoolean()` | `() -> boolean` |
+| Primitive predicates | `IntPredicate`, `LongPredicate`, `DoublePredicate` | `boolean test(int value)` / `boolean test(long value)` / `boolean test(double value)` | primitive -> `boolean` |
+| Primitive consumers | `IntConsumer`, `LongConsumer`, `DoubleConsumer` | `void accept(int value)` / `void accept(long value)` / `void accept(double value)` | primitive -> `void` |
+| Object and primitive consumers | `ObjIntConsumer<T>`, `ObjLongConsumer<T>`, `ObjDoubleConsumer<T>` | `void accept(T object, int/long/double value)` | `(T, primitive) -> void` |
+| Primitive suppliers | `IntSupplier`, `LongSupplier`, `DoubleSupplier` | `int getAsInt()` / `long getAsLong()` / `double getAsDouble()` | `() -> primitive` |
+| Primitive-to-object functions | `IntFunction<R>`, `LongFunction<R>`, `DoubleFunction<R>` | `R apply(int/long/double value)` | primitive -> `R` |
+| Object-to-primitive functions | `ToIntFunction<T>`, `ToLongFunction<T>`, `ToDoubleFunction<T>` | `int applyAsInt(T value)` / `long applyAsLong(T value)` / `double applyAsDouble(T value)` | `T -> primitive` |
+| Two-object-to-primitive functions | `ToIntBiFunction<T, U>`, `ToLongBiFunction<T, U>`, `ToDoubleBiFunction<T, U>` | `int applyAsInt(T, U)` / `long applyAsLong(T, U)` / `double applyAsDouble(T, U)` | `(T, U) -> primitive` |
+| Primitive conversions | `IntToLongFunction`, `IntToDoubleFunction`, `LongToIntFunction`, `LongToDoubleFunction`, `DoubleToIntFunction`, `DoubleToLongFunction` | `long applyAsLong(int value)` / `double applyAsDouble(int value)` / `int applyAsInt(long/double value)` / `double applyAsDouble(long value)` / `long applyAsLong(double value)` | primitive -> primitive |
+| Primitive unary operators | `IntUnaryOperator`, `LongUnaryOperator`, `DoubleUnaryOperator` | `int applyAsInt(int value)` / `long applyAsLong(long value)` / `double applyAsDouble(double value)` | primitive -> same primitive |
+| Primitive binary operators | `IntBinaryOperator`, `LongBinaryOperator`, `DoubleBinaryOperator` | `int applyAsInt(int left, int right)` / `long applyAsLong(long left, long right)` / `double applyAsDouble(double left, double right)` | `(primitive, primitive) -> primitive` |
+
+Prefer the general generic interface unless primitive specialization improves clarity or avoids boxing in a performance-sensitive path. Other JDK APIs also define functional interfaces, such as `Runnable`, `Callable`, and `Comparator`; they are not members of the `java.util.function` catalog.
+
+Prefer these interfaces when they describe the operation. For example, a `Predicate<Employee>` can represent the rule "employee belongs to IT," and then be passed to `filter`.
 
 ### Composition
 

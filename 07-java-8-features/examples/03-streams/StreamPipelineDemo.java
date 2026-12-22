@@ -4,8 +4,10 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-public class StreamPipelineDemo {
-    public static void main(String[] args) {
+public class StreamPipelineDemo
+{
+    public static void main(String[] args)
+    {
         AtomicInteger visited = new AtomicInteger();
         Stream.of(1, 2, 3).filter(value -> {
             visited.incrementAndGet();
