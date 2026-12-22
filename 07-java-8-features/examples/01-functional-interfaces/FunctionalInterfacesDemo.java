@@ -4,8 +4,10 @@ import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
 
-public class FunctionalInterfacesDemo {
-    public static void main(String[] args) {
+public class FunctionalInterfacesDemo
+{
+    public static void main(String[] args)
+    {
         Predicate<String> isJava = text -> "Java".equals(text);
         Predicate<String> startsWithJ = text -> text.startsWith("J");
         Function<String, String> normalize = String::trim;
