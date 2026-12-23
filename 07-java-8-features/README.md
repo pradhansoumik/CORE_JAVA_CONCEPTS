@@ -19,11 +19,6 @@ Java 8 added a functional style to Java without removing its object-oriented fou
 - [Stream processing exercises](scenario-based/01-stream-processing-exercises.md)
 - [Scenario template](../templates/SCENARIO_TEMPLATE.md)
 
-## Reference Sources
-
-1. The repository roadmap in `CORE_JAVA_CONCEPTS/README.md` defines the topic scope.
-2. `JAVA_INTERVIEW_PREP_HUB/interview-questions/2025/Interview_Questions_Topic_Wise.txt` contributes company-tagged questions on `Optional`, Streams, `map`/`filter`, reversing a stream, `peek`, duplicate characters, longest word, word frequency, and employee sorting.
-3. `JAVA_NOTES/Core Java Interview Questions.java` contributes functional interfaces, `map` versus `flatMap`, `skip`/`limit`, `orElse` versus `orElseGet`, the Java 8 Date/Time API, and filtering employee salaries with a `Predicate`.
 
 ## Runnable Examples
 

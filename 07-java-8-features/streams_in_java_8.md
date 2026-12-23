@@ -163,7 +163,7 @@ int[] numberArray = strNums.stream()
 
 ```
 
-### `map()` versus `flatMap()`
+### `map()` vs `flatMap()`
 
 #### 1. Core Concept
 - **`map(Function<T, R>)` — One-to-One (1 → 1):** Transforms each element into **exactly one** result. The output stream always has the **same number of elements** as the input stream.
