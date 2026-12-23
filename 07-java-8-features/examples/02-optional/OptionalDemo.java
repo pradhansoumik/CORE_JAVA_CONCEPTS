@@ -1,7 +1,9 @@
 import java.util.Optional;
 
-public class OptionalDemo {
-    public static void main(String[] args) {
+public class OptionalDemo
+{
+    public static void main(String[] args)
+    {
         Optional<Person> person = findPerson(7);
 
         String street = person

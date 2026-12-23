@@ -96,22 +96,71 @@ A lambda may capture a local variable only when it is final or effectively final
 
 ## 2. `Optional`
 
-`Optional<T>` represents a value that may be absent. It is most useful as a method return type when absence is an expected result, rather than as a replacement for every nullable field, parameter, or collection.
+### Core Concept
+`Optional<T>` is a container object representing a value that **may or may not be present**. It replaces defensive `if (x != null)` checks and makes absence **explicit in the API contract**—best used as a **method return type**, not for fields, parameters, or collections.
 
+### Creating an `Optional`
 ```java
-Optional<String> present = Optional.of("Java");
-Optional<String> maybe = Optional.ofNullable(readConfiguration());
-Optional<String> absent = Optional.empty();
+Optional<String> present = Optional.of("Java");                 // Throws NPE if null
+Optional<String> maybe   = Optional.ofNullable(readConfig());   // Safe: null -> Optional.empty()
+Optional<String> absent  = Optional.empty();                    // Explicitly empty
+```
+### Mental Model (Pipeline Flow)
+```text
+findUser(id)
+   ├── Present("Asha") ──► map(getName) ──► filter(!isEmpty) ──► "Asha"
+   └── Empty           ──► (skips map)  ──► (skips filter)   ──► orElseGet("Guest")
 ```
 
-- `of(value)` rejects `null`.
-- `ofNullable(value)` converts a possibly-null value to empty or present.
-- `map` transforms a present value and wraps the result; a `null` mapped result becomes empty.
-- `flatMap` is for a mapping function that already returns an `Optional`, avoiding `Optional<Optional<T>>`.
-- `filter` keeps the value only when the predicate passes.
-- `orElseGet(supplier)` computes a fallback only when empty.
-- `orElse(value)` evaluates its argument before the method call, even when the Optional is present.
-- `orElseThrow(...)` communicates that absence is exceptional at that point.
+### Essential Methods Cheat Sheet
+
+| Method | Behavior |
+| :--- | :--- |
+| **`of(val)`** | Wraps non-null value; throws `NullPointerException` if `null` |
+| **`ofNullable(val)`** | Returns `Optional.of(val)` if non-null, else `Optional.empty()` |
+| **`map(fn)`** | Transforms present value and wraps it; `null` result becomes `Optional.empty()` |
+| **`flatMap(fn)`** | Used when `fn` already returns `Optional<U>` (prevents `Optional<Optional<U>>`) |
+| **`filter(pred)`** | Keeps value if predicate is `true`, otherwise returns `Optional.empty()` |
+| **`ifPresent(consumer)`** | Runs action only if present (clean replacement for `if (opt.isPresent())`) |
+| **`orElse(val)`** | **Eager** — evaluates `val` *even when present* |
+| **`orElseGet(supplier)`** | **Lazy** — runs supplier *only when empty* |
+| **`orElseThrow(supplier)`** | Throws a custom exception when absence is an error |
+
+### Code Examples
+
+#### 1. Chaining Safely (Real-Life Usage)
+
+```java
+String displayName = findUser(id)
+        .map(User::getName)
+        .filter(name -> !name.isEmpty())
+        .orElseGet(() -> "Guest");
+```
+
+#### 2. `map()` vs `flatMap()`
+
+```java
+// Assuming user.getEmail() returns Optional<String>
+Optional<Optional<String>> nested = findUser(id).map(User::getEmail);     // ❌ double wrapped
+Optional<String> flat             = findUser(id).flatMap(User::getEmail); // ✅ unwrapped
+```
+
+### 3. Classic Interview Trap: `orElse()` vs `orElseGet()`
+
+```java
+// Suppose loadDefault() hits a DB or makes an HTTP call:
+String a = Optional.of("Java").orElse(loadDefault());        // ❌ STILL calls loadDefault()!
+String b = Optional.of("Java").orElseGet(this::loadDefault); // ✅ Does NOT call loadDefault()!
+```
+
+### Common Anti-Patterns (Interview Traps)
+
+- ❌ **Calling `.get()` blindly** — throws `NoSuchElementException` if empty. Prefer `orElse`, `orElseGet`, or `orElseThrow`.
+- ❌ **Using `Optional` as a class field** — `Optional` is **not `Serializable`**.
+- ❌ **Using `Optional` as a method parameter** — forces callers to wrap values unnecessarily.
+- ❌ **Wrapping collections** — return `Collections.emptyList()` instead of `Optional<List<T>>`.
+
+> **Interview shortcut:** Use `orElse(val)` only for cheap constants already in memory; use `orElseGet(supplier)` whenever computing the fallback does work or has side effects.
 
 Avoid calling `get()` without first proving presence; it throws `NoSuchElementException` when empty and hides the absence policy from the caller.
 
