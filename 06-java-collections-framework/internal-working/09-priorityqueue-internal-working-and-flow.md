@@ -56,7 +56,7 @@ pq.offer(30); pq.offer(10); pq.offer(20); pq.offer(50); pq.offer(40);
 
 > **Note:** Siblings (`30` and `20`) are **not** guaranteed to be sorted relative to each other—only the parent $\le$ child rule is enforced.
 
-## 2. Behind-the-Scenes Execution Flow & Internal Code
+## 2. Behind-the-Scenes practiceset1.Execution Flow & Internal Code
 
 ### `offer()` and `poll()` Flow
 

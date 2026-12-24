@@ -76,7 +76,7 @@ set.add("Java"); // duplicate -> ignored, original position preserved!
 
 ---
 
-## 3. Execution Flow of Core Operations
+## 3. practiceset1.Execution Flow of Core Operations
 
 ### `set.add("Spring")` (New Element)
 ```text

@@ -2,7 +2,7 @@
 
 This guide starts with the path from source code to execution, then builds a mental model for values, references, strings, and object equality. Run the linked examples as you study; the output is part of the explanation.
 
-## 1. From Java Source to Execution
+## 1. From Java Source to practiceset1.Execution
 
 Think of Java as a two-stage path: the compiler translates source into a platform-independent class-file format, and a JVM for the target platform executes that bytecode.
 

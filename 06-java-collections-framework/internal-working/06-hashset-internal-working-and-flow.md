@@ -101,7 +101,7 @@ public class HashSet<E> extends AbstractSet<E> {
 }
 ```
 
-### Step-by-Step Execution Flow
+### Step-by-Step practiceset1.Execution Flow
 
 **1. `set.add("Java")` — First time (New Element)**
 ```text
@@ -138,7 +138,7 @@ set.remove("Java")
 
 ## 3. Why `equals()` and `hashCode()` Are Critical
 
-Since `HashSet` relies on `HashMap` keys, storing **custom objects** (like `Employee` or `Student`) in a `HashSet` requires properly overriding both `hashCode()` and `equals()`:
+Since `HashSet` relies on `HashMap` keys, storing **custom objects** (like `Employee` or `practiceset1.Student`) in a `HashSet` requires properly overriding both `hashCode()` and `equals()`:
 
 * If you **don't** override them, `Object`'s default implementation uses memory address (`==`), so two logically identical objects (e.g., `new Employee(1, "Alice")` and `new Employee(1, "Alice")`) will **both** be added as separate entries.
 * If you override `equals()` **without** overriding `hashCode()`, equal objects may land in different buckets, allowing duplicates in the set.

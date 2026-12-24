@@ -45,7 +45,7 @@ If head == 0 and addFirst("Y") is called:
                           tail=3                           head=7
 ```
 
-## 2. Behind-the-Scenes Execution Flow & Internal Code
+## 2. Behind-the-Scenes practiceset1.Execution Flow & Internal Code
 
 ### A. Bitwise Wrap-Around Helper
 In JDK 8 (when capacity is strictly a power of 2), wrapping around uses a single CPU bitwise AND instead of expensive modulo (`%`):

@@ -76,7 +76,7 @@ A plain Binary Search Tree can degrade into a linked list ($O(n)$) if keys are i
 
 Whenever an insert or delete violates these rules, `fixAfterInsertion()` / `fixAfterDeletion()` restores balance using **left/right rotations** and **recoloring**, keeping tree height guaranteed at $O(\log n)$.
 
-## 4. Execution Flow of Core Operations
+## 4. practiceset1.Execution Flow of Core Operations
 
 ### `put(key, value)`
 ```text
