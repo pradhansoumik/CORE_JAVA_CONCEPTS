@@ -1,3 +1,5 @@
+package conceptAndCoding;
+
 import java.util.stream.IntStream;
 
 public class StreamVsParallelStream {
