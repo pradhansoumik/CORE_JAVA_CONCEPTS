@@ -81,12 +81,12 @@ List<String> names = employees.stream()
 
 Method references are shorthand for lambdas when an existing method has the required shape:
 
-| Form | Example | Rough lambda equivalent |
-|---|---|---|
-| Static method | `Integer::parseInt` | `text -> Integer.parseInt(text)` |
-| Bound instance method | `logger::info` | `text -> logger.info(text)` |
-| Unbound instance method | `String::trim` | `text -> text.trim()` |
-| Constructor | `ArrayList::new` | `() -> new ArrayList<>()` |
+| Form | Method reference example | Rough lambda equivalent | Runnable code |
+|---|---|---|---|
+| Static method | `Integer::parseInt` | `text -> Integer.parseInt(text)` | [StaticMethodReference.java](examples/01-method-references/ConceptAndCoding/StaticMethodReference.java) |
+| Bound instance method | `logger::info` | `text -> logger.info(text)` | [InstanceMethodReference.java](examples/01-method-references/ConceptAndCoding/InstanceMethodReference.java) |
+| Unbound instance method / arbitrary object | `String::trim` | `text -> text.trim()` | [InstanceMethodOfAnArbitraryObject.java](examples/01-method-references/ConceptAndCoding/InstanceMethodOfAnArbitraryObject.java) |
+| Constructor | `ArrayList::new` | `() -> new ArrayList<>()` | [ConstructorReference.java](examples/01-method-references/ConceptAndCoding/ConstructorReference.java) |
 
 Use the lambda instead when it makes argument flow or behavior easier to understand.
 

@@ -26,7 +26,11 @@ The examples use Java 8 language and library APIs. With JDK 9 or newer, compile 
 
 | Example | What it demonstrates |
 |---|---|
-| [FunctionalInterfacesDemo.java](examples/01-functional-interfaces-lambdas/FunctionalInterfacesDemo.java) | Standard functional interfaces, composition, and method references |
+| [FunctionalInterfacesDemo.java](examples/01-functional-interfaces-lambdas/FunctionalInterfacesDemo.java) | Standard functional interfaces, composition, and lambdas |
+| [StaticMethodReference.java](examples/01-method-references/ConceptAndCoding/StaticMethodReference.java) | Reference to a static method |
+| [InstanceMethodReference.java](examples/01-method-references/ConceptAndCoding/InstanceMethodReference.java) | Reference to a bound instance method |
+| [InstanceMethodOfAnArbitraryObject.java](examples/01-method-references/ConceptAndCoding/InstanceMethodOfAnArbitraryObject.java) | Reference to an unbound instance method on an arbitrary object |
+| [ConstructorReference.java](examples/01-method-references/ConceptAndCoding/ConstructorReference.java) | Constructor reference and object creation |
 | [OptionalDemo.java](examples/02-optional/OptionalDemo.java) | `map`, `flatMap`, `filter`, and eager versus lazy fallback |
 | [StreamPipelineDemo.java](examples/03-streams/StreamPipelineDemo.java) | Laziness, intermediate and terminal operations, `map`, `flatMap`, `skip`, and `limit` |
 | [StreamCodingExercises.java](examples/03-streams/StreamCodingExercises.java) | Interview exercises for duplicate characters, longest word, frequency, and employee filtering/sorting |
