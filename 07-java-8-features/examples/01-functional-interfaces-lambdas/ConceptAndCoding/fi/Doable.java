@@ -1,4 +1,4 @@
-package ConceptAndCoding;
+package ConceptAndCoding.fi;
 
 /**
  * A functional interface can extend another interface

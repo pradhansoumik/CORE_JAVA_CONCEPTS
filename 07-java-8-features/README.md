@@ -26,7 +26,7 @@ The examples use Java 8 language and library APIs. With JDK 9 or newer, compile 
 
 | Example | What it demonstrates |
 |---|---|
-| [FunctionalInterfacesDemo.java](examples/01-functional-interfaces/FunctionalInterfacesDemo.java) | Standard functional interfaces, composition, and method references |
+| [FunctionalInterfacesDemo.java](examples/01-functional-interfaces-lambdas/FunctionalInterfacesDemo.java) | Standard functional interfaces, composition, and method references |
 | [OptionalDemo.java](examples/02-optional/OptionalDemo.java) | `map`, `flatMap`, `filter`, and eager versus lazy fallback |
 | [StreamPipelineDemo.java](examples/03-streams/StreamPipelineDemo.java) | Laziness, intermediate and terminal operations, `map`, `flatMap`, `skip`, and `limit` |
 | [StreamCodingExercises.java](examples/03-streams/StreamCodingExercises.java) | Interview exercises for duplicate characters, longest word, frequency, and employee filtering/sorting |

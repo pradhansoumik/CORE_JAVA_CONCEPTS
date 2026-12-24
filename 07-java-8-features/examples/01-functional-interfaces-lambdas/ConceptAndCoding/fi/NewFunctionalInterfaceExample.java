@@ -1,4 +1,4 @@
-package ConceptAndCoding;
+package ConceptAndCoding.fi;
 
 @FunctionalInterface
 public interface NewFunctionalInterfaceExample {

@@ -58,6 +58,11 @@ public interface InvalidBird {
 ## 3. What is a Lambda Expression & 3 Ways to Implement a Functional Interface
 A **Lambda Expression** is a concise way to provide the implementation of a Functional Interface using the arrow operator `->`: `(parameters) -> { body }`.
 
+* Lambda expression is a new and important feature of Java which was included in Java SE 8.
+* Java lambda expression is treated as a function, so compiler does not create .class file.
+* It helps to iterate, filter and extract data from collection.
+* Lambda expression provides implementation of functional interface.
+
 ### Comparison of the 3 Approaches
 
 ```text

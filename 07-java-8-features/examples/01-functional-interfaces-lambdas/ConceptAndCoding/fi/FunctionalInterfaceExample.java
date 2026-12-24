@@ -1,4 +1,4 @@
-package ConceptAndCoding;
+package ConceptAndCoding.fi;
 
 public class FunctionalInterfaceExample implements Doable {
     public static void main(String[] args) {
