@@ -55,6 +55,8 @@
 
 ## Coding and Output Practice
 
+Use the [practice-set code examples](practice-set-and-interview-questions/practice-set-code-examples/) for additional Java 8 and Stream exercises. The [interview-asked question examples](practice-set-and-interview-questions/interview-asked-questions/) cover company-specific prompts and implementations.
+
 1. Trace the output and explain the missing terminal operation:
 
    ```java

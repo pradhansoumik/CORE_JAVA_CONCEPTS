@@ -16,6 +16,9 @@ Java 8 added a functional style to Java without removing its object-oriented fou
 
 - [Concept guide](concepts.md)
 - [Interview questions](interview-questions.md)
+- [Practice set and interview questions](practice-set-and-interview-questions/) — runnable coding exercises plus company-tagged interview examples.
+  - [Practice-set code examples](practice-set-and-interview-questions/practice-set-code-examples/) — grouping, filtering, sorting, matching, aggregation, and array/number problems.
+  - [Interview-asked question examples](practice-set-and-interview-questions/interview-asked-questions/) — Cognizant, JPMC, LTI, SailPoint, Wipro, and ZeMoSo Labs etc.
 - [Stream processing exercises](scenario-based/01-stream-processing-exercises.md)
 - [Scenario template](../templates/SCENARIO_TEMPLATE.md)
 
