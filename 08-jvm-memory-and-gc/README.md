@@ -16,6 +16,7 @@ Understand how Java source becomes bytecode and running code, how class loading 
 
 - [Concept guide](concepts.md)
   - [JVM architecture, class loading, and tuning](jvm_architecture_class_loading_jvm_tunning.md)
+  - [Java memory management and garbage collection](java_memory_management_garbage_collection.md)
 - [Interview questions](interview-questions.md)
 - [Scenario template](../templates/SCENARIO_TEMPLATE.md)
 

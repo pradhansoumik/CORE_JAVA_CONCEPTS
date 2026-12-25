@@ -33,78 +33,66 @@ Use this short map and refer to the detailed note for diagrams and JVM-flag-leve
 
 ## 4. Garbage Collection
 
-A garbage collector reclaims objects that are unreachable from GC roots. Typical roots include active thread stacks, static fields, JNI references, and active managed runtime structures.
+For the detailed heap walkthrough, reference types, generations, GC aging, mark-and-sweep, compaction, collector types, G1, and ZGC internals, use:
 
-GC is not an application memory-limit answer:
+> **Detailed guide:** [Java Memory Management & Garbage Collection](java_memory_management_garbage_collection.md) includes Stack versus Heap diagrams, strong/weak/soft references, Eden and Survivor behavior, object promotion, GC algorithms, and collector comparisons.
 
-- It does not make every reference eligible merely because the reference is no longer used in a large local scope.
-- A live cache or static collection can hold objects reachable indefinitely.
-- Memory pressure can increase pause frequency or force repeated collections.
+At interview level, remember:
 
-Modern collectors use different designs:
+- GC reclaims unreachable objects and removes them from heap residency; reachability from GC roots is the key concept.
+- Minor GC primarily processes young-generation objects, while Major/Full GC deals more broadly with older or entire heap populations.
+- Mark identifies live or dead reachability; sweep reclaims dead memory; compaction moves survivors into contiguous regions.
+- A live cache or static collection may keep objects strongly reachable, so GC cannot reclaim them.
+- `System.gc()` is only a request and does not guarantee a collection.
 
-- Heap is conceptually divided into generations in many collectors, though regional collectors add region-based organization.
-- Collection can include marking reachable objects, reclaiming unreachable memory, and occasionally compacting or moving live objects.
-- Weak references, soft references, and finalization are not substitutes for explicit lifecycle design.
+## 5. Collector Summary
 
-## 5. G1 GC
+Use the detailed GC note for the full diagrams and examples. Keep this concise interview comparison:
 
-G1 is a region-based, predominantly generational collector that prioritizes regions with high reclaimable garbage and respects a pause-time target when possible.
+| Collector | Threading and pause model | Compaction and fit |
+|---|---|---|
+| Serial | One GC thread; all application threads typically stop | Simple, small-footprint workloads |
+| Parallel | Multiple GC threads; throughput-focused; application work is usually stopped during major phases | Java 8-era default where throughput was prioritized |
+| CMS | Mostly concurrent marking; application and GC work overlap | Historical; no old-generation compaction |
+| G1 | Region-based, pause-target collection | Balanced throughput and latency; compacts regions; common modern server default |
+| ZGC | Mostly concurrent collection with load barriers and pointer metadata | Low-pause, large-heap workloads on supported JDK/platform combinations |
 
-**Strong fit:** balanced throughput and latency for typical server applications, including Spring Boot services.
+> **Detailed comparison:** [G1, ZGC, and collector internals](java_memory_management_garbage_collection.md) contains the collector workflows and visual explanations.
 
-**Trade-offs:** pause prediction is probabilistic, region remapping and mixed collection have costs, and tuning beyond basic heap and pause settings should be data-driven.
+## 6. `StackOverflowError` versus `OutOfMemoryError`
 
-**Key idea:** pause targets are goals, not guarantees.
+Use the detailed memory guide for the Stack/Heap walkthrough. Interview distinctions:
 
-## 6. ZGC
+- `StackOverflowError`: usually caused by deep or unbounded method-call recursion; a thread's Java or native call stack exceeds its available capacity.
+- `OutOfMemoryError`: may be heap, metaspace, native/direct memory, or thread-stack/resource related; inspect the complete error reason and diagnostic data.
 
-ZGC is a low-pause collector that uses load barriers and pointer metadata/colored-pointer techniques to perform most relocation work concurrently. It is designed for large heaps and low pause targets.
+> **Detailed guide:** [Stack and heap failure examples](java_memory_management_garbage_collection.md) shows reference, allocation, scope, and heap-generation behavior.
 
-**Strong fit:** applications where short pauses matter and heap sizes are large, subject to JDK/platform support and workload behavior.
+## 7. Reference Types and Eligibility
 
-**Trade-offs:** hardware and runtime constraints, throughput cost, CPU pressure, and platform-specific support may matter.
+The detailed note covers strong, weak, and soft references. The interview-level distinctions are:
 
-ZGC pauses are not literally zero. The application normally continues while concurrent work proceeds, but GC safepoints and phases still create measurable pauses.
+- **Strong:** normal references keep objects reachable and protected from GC.
+- **Weak:** weakly reachable objects are eligible for reclamation during GC cycles, subject to current runtime behavior.
+- **Soft:** objects may remain in memory longer as soft references, but the JVM may clear them under memory pressure.
+- Reference reassignment or loss of all strong paths makes an object eligible; eligibility does not guarantee exact collection timing.
 
-## 7. Collector Comparison
+> **Detailed guide:** [Reference types and heap walkthrough](java_memory_management_garbage_collection.md)
 
-| Concern | G1 | ZGC | CMS (historical) |
-|---|---|---|---|
-| Main design | Region-based, pause-target collection | Mostly concurrent region collection with low pauses | Mostly concurrent old-generation collection |
-| Typical strength | Balanced throughput and latency | Very low pauses on supported workloads/large heaps | Historical throughput and short pauses in suitable workloads |
-| Main risk | Throughput or pauses if sizing is wrong | CPU/OS constraints and tuning interactions | Fragmentation and deprecation/removal in modern releases |
-| Interview framing | General-purpose server collector | Low-latency, large-heap collector | Legacy collector used for comparison only |
+## 8. Memory Diagnostics and Leaks
 
-CMS is useful for historical migration discussions, but it is not an appropriate default choice for new modern-JDK work.
+A garbage-collected application can leak by keeping logically unused objects reachable. The concept guide keeps the diagnostic process concise:
 
-## 8. `StackOverflowError` versus `OutOfMemoryError`
+1. Collect heap usage, GC frequency/duration, allocation rate, live-set trend, latency, and container limits.
+2. Correlate growth with workload and deployments.
+3. Capture a heap or GC diagnostic appropriate to the environment.
+4. Find dominators, unexpectedly large retained objects, and retaining references.
+5. Fix cache eviction, listener, thread, resource, or lifecycle behavior.
+6. Reproduce and verify live-set and GC metrics after the fix.
 
-`StackOverflowError` usually means thread call depth or native stack demand exceeds its limit. Common causes include endless recursion or unexpectedly deep call chains.
+> **Detailed guide:** [Heap generations and memory-failure concepts](java_memory_management_garbage_collection.md)
 
-`OutOfMemoryError` is broader and may indicate:
-
-- Java heap exhausted.
-- Metaspace exhausted.
-- Native or direct memory exhausted.
-- Stack or thread creation failure depending on the JVM/JDK report.
-
-Read the exact `OutOfMemoryError` message and GC/heap data. The generic type alone does not identify the memory area.
-
-## 9. Memory Leaks and Diagnosis
-
-A leak in a garbage-collected app is typically a reachable object graph that is no longer logically useful. Common sources include static collections, caches with missing eviction, listeners never removed, thread pools/threads never stopped, and connection pools leaked by application code.
-
-Diagnosis process:
-
-1. Capture metrics: heap usage, GC frequency/duration, allocation rate, live set, and latency.
-2. Correlate with workload and deployments.
-3. Collect heap/thread/GC diagnostics appropriate to the failure.
-4. Find dominators and object-growth patterns in a heap dump.
-5. Fix the retaining reference or lifecycle issue.
-6. Retest with the original workload and observe GC and memory behavior.
-
-## 10. JVM Tuning
+## 9. JVM Tuning
 
 Use tuning only after identifying the relevant bottleneck or failure mode. The detailed architecture note lists the heap, stack, classpath, PermGen, collector, and memory-region flags in one place.
 
