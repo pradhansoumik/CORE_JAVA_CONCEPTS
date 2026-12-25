@@ -15,6 +15,7 @@ Understand how Java source becomes bytecode and running code, how class loading 
 ## Study Files
 
 - [Concept guide](concepts.md)
+  - [JVM architecture, class loading, and tuning](jvm_architecture_class_loading_jvm_tunning.md)
 - [Interview questions](interview-questions.md)
 - [Scenario template](../templates/SCENARIO_TEMPLATE.md)
 

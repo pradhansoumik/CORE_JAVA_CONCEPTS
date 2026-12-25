@@ -4,40 +4,32 @@ Java manages memory through the JVM, but application code can still create leaks
 
 ## 1. From Source Code to Execution
 
-1. `javac` compiles `.java` source to platform-independent bytecode in `.class` files.
-2. The JVM loads classes on demand.
-3. The class loader validates and loads bytecode, prepares and resolves types, and initializes static state.
-4. The interpreter executes bytecode initially or the JIT compiler converts frequently executed paths to native code.
+This is the JVM execution overview: `javac` → bytecode → class loading → runtime data areas → interpreter/JIT execution.
 
-JDK, JRE, and JVM have distinct roles:
-
-- JDK: development tools and compiler plus a runtime environment.
-- JRE: runtime libraries and JVM, though modern JDK distributions are commonly distributed and invoked directly.
-- JVM: class loading, bytecode execution, memory management, and JIT support.
+> **Detailed guide:** [JVM Architecture, Class Loading, and JVM Tuning](jvm_architecture_class_loading_jvm_tunning.md) includes source-to-bytecode diagrams, class-loader hierarchy, linking phases, runtime memory areas, execution engine, and tuning flags.
 
 ## 2. Class Loading
 
-Java uses a delegation model. A loader normally asks its parent first, reducing duplicate or conflicting core classes.
+Keep the following interview distinctions before opening the detailed guide:
 
-- **Bootstrap class loader:** loads core Java runtime classes and modules; represented by `null` in some Java APIs.
-- **Platform class loader:** loads platform modules such as `java.sql`; it replaces the older extension-loader role in modern Java.
-- **Application/System class loader:** loads application classes from the classpath or module path.
-- **Custom class loader:** loads plugin or framework classes from a custom source and may isolate class identities.
+- Java uses delegation-based loading; loaders normally ask a parent before loading themselves.
+- Bootstrap loads core runtime classes, platform loads platform modules, application loads classpath/module-path application classes, and custom loaders add plugin or isolated loading behavior.
+- Loading, linking, and initialization are separate phases.
 
-Class loading includes loading, linking (verification, preparation, resolution), and initialization. A class can be initialized only once in a particular class-loader identity context.
+> **Detailed guide:** [Class-loading subsystem](jvm_architecture_class_loading_jvm_tunning.md) covers loader sources, delegation, `Load/Link/Initialize`, symbolic references, `ClassNotFoundException`, and `NoClassDefFoundError`.
 
 ## 3. Runtime Memory Areas
 
-The exact JVM implementation may vary, but these conceptual areas are important.
+Use this short map and refer to the detailed note for diagrams and JVM-flag-level study:
 
-- **Heap:** shared object storage and array storage; controlled primarily through `-Xms`, `-Xmx`, and collector settings.
-- **Thread stacks:** thread-local call frames, local variables, operand stacks, and return information; controlled partly by `-Xss`.
-- **Metaspace:** class metadata in native memory from Java 8 onward.
-- **Code cache:** JIT-generated native code and runtime-generated code metadata.
-- **Direct memory:** off-heap memory used by APIs such as NIO buffers; not unlimited merely because it is outside the heap.
-- **Native memory:** OS-level allocations used by the JVM and native libraries.
+- **Heap:** objects and arrays.
+- **Java stacks:** thread call frames and local references.
+- **PC register:** each thread's next instruction location.
+- **Metaspace:** class metadata in modern Java.
+- **Native method stack:** native method execution context.
+- **Code cache/direct memory:** JIT/native and NIO-related memory areas.
 
-A reference and the object it identifies are not always held in the same conceptual area. A thread stack can hold a reference to an object that is stored in the heap.
+> **Detailed guide:** [Runtime data areas](jvm_architecture_class_loading_jvm_tunning.md) explains heap, method area/metaspace, PC register, Java stack, native stack, and the PermGen-to-Metaspace evolution.
 
 ## 4. Garbage Collection
 
@@ -114,15 +106,16 @@ Diagnosis process:
 
 ## 10. JVM Tuning
 
-Tuning begins with evidence and a clear objective:
+Use tuning only after identifying the relevant bottleneck or failure mode. The detailed architecture note lists the heap, stack, classpath, PermGen, collector, and memory-region flags in one place.
 
-- `-Xms`: initial heap size.
-- `-Xmx`: maximum heap size.
-- `-Xss`: thread stack size.
-- `-XX:+UseG1GC` or `-XX:+UseZGC`: collector selection.
-- Collector pause target and region settings should be changed only with workload evidence.
+> **Detailed guide:** [JVM tuning and optimization](jvm_architecture_class_loading_jvm_tunning.md) covers tuning goals, key JVM flags, memory regions, GC flag selection, and when tuning should begin.
 
-Tuning is trade-off work. A larger heap may reduce collection frequency but may increase collection cost or hide leaks. More threads require more stack and native memory. A pause target may increase CPU or reduce throughput.
+Core principles remain:
+
+- `-Xms` and `-Xmx` set initial and maximum heap size.
+- `-Xss` sets Java thread stack size.
+- Collector selection changes throughput, pause, CPU, and heap-behavior trade-offs.
+- More heap or threads can solve one constraint while increasing collection cost or native memory pressure.
 
 ## Interview Answer Pattern
 
