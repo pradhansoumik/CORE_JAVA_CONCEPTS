@@ -24,7 +24,7 @@ Use **JDK 17** for baseline examples unless a topic explicitly covers a newer re
 | 04 | Exception Handling | Core | ✅ Done |
 | 05 | Generics | Core | ✅ Done |
 | 06 | Java Collections Framework | Core | ✅ Done |
-| 07 | Java 8 Features: Lambdas, Functional Interfaces, Optional, and Streams | Core | [ ] Not started |
+| 07 | Java 8 Features: Lambdas, Functional Interfaces, Optional, and Streams | Core | ✅ Done |
 | 08 | JVM, Memory Management, and Garbage Collection | Core | [ ] Not started |
 | 09 | Multithreading and Concurrency | Senior focus | [ ] Not started |
 | 10 | Serialization and Deserialization | Further study | [ ] Not started |
@@ -246,4 +246,6 @@ Use the same structure for every topic. Keep the topic overview and navigation i
 
 Copy the repository-level `templates/SCENARIO_TEMPLATE.md` when adding a scenario. Name each file descriptively and include the interview date/company only when you want to record it. Keep unanswered scenarios as prompts with blank analysis sections; add your approach, trade-offs, follow-up questions, and final outcome after the interview.
 
-Do not create all topic files in advance. **01. Java Basics** is complete. Continue with **02. Arrays & Strings**, use the shared structure, and add scenario records only where a source or real interview provides a concrete scenario. Then move to **03. OOP Concepts**.
+Do not create all topic files in advance. Complete one topic at a time using the shared structure. Prepare the topic README and concept guide, add focused interview questions and runnable examples, then add scenario records only for real or concrete source scenarios.
+
+The current next topic is **08. JVM, Memory Management, and Garbage Collection**.
