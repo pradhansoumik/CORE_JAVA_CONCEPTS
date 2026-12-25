@@ -6,8 +6,10 @@ import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 
-public class DateTimeApiDemo {
-    public static void main(String[] args) {
+public class DateTimeApiDemo
+{
+    public static void main(String[] args)
+    {
         LocalDate startDate = LocalDate.of(2026, 12, 21);
         LocalDate nextWeek = startDate.plusDays(7);
         Period calendarGap = Period.between(startDate, nextWeek);
