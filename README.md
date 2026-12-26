@@ -25,7 +25,7 @@ Use **JDK 17** for baseline examples unless a topic explicitly covers a newer re
 | 05 | Generics | Core | ✅ Done |
 | 06 | Java Collections Framework | Core | ✅ Done |
 | 07 | Java 8 Features: Lambdas, Functional Interfaces, Optional, and Streams | Core | ✅ Done |
-| 08 | JVM, Memory Management, and Garbage Collection | Core | [ ] Not started |
+| 08 | JVM, Memory Management, and Garbage Collection | Core | ✅ Done |
 | 09 | Multithreading and Concurrency | Senior focus | [ ] Not started |
 | 10 | Serialization and Deserialization | Further study | [ ] Not started |
 | 11 | Java Reflection API | Further study | [ ] Not started |
