@@ -245,7 +245,3 @@ Use the same structure for every topic. Keep the topic overview and navigation i
 ```
 
 Copy the repository-level `templates/SCENARIO_TEMPLATE.md` when adding a scenario. Name each file descriptively and include the interview date/company only when you want to record it. Keep unanswered scenarios as prompts with blank analysis sections; add your approach, trade-offs, follow-up questions, and final outcome after the interview.
-
-Do not create all topic files in advance. Complete one topic at a time using the shared structure. Prepare the topic README and concept guide, add focused interview questions and runnable examples, then add scenario records only for real or concrete source scenarios.
-
-The current next topic is **08. JVM, Memory Management, and Garbage Collection**.
