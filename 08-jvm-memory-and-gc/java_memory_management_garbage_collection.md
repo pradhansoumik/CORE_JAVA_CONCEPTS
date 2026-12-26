@@ -11,7 +11,7 @@ Memory in Java is broadly divided into **2 types**, both created by the **JVM** 
 
 ---
 
-### (a) Stack Memory
+### 1. (a) Stack Memory
 
 * Stores **temporary variables**, **primitive data types** (e.g., `int`, `boolean`), and a **separate memory block (Stack Frame)** for each method.
 * Once a method's scope ends, its stack frame is deleted in **LIFO (Last-In, First-Out)** order.
@@ -28,7 +28,7 @@ Memory in Java is broadly divided into **2 types**, both created by the **JVM** 
 ```text
 ┌───────────────────┐          Strong Ref.          ┌───────────────────┐
 │      Stack        │ ────────────────────────────► │       Heap        │
-│   Person p        │                               │   new Person()    │
+│     Person p      │                               │   new Person()    │
 └───────────────────┘                               └───────────────────┘
 ```
 
@@ -44,11 +44,14 @@ someMethod() {  // ◄── Stack frame / block created
 
 ---
 
-### (b) Heap Memory
+### 1. (b) Heap Memory
 
 * **Heap stores objects**, and there is **no fixed order** of allocating memory (unlike Stack's LIFO order).
 * References to those objects are stored in the **Stack**.
 * It also contains the **SCP (String Constant Pool)**.
+* Garbage Collector is used to delete unreferenced objects from the heap
+  * Mark & Sweep Algorithm
+  * Types of Garbage Collector i.e. Single GC, Parallel GC, G1 and CMS ( concurrent mark & sweep )
 * It is **shared across all threads**.
 * If heap memory becomes full → throws **`java.lang.OutOfMemoryError`**.
 
@@ -57,8 +60,10 @@ someMethod() {  // ◄── Stack frame / block created
 ### (c) Stack vs. Heap: Step-by-Step Code Walkthrough
 
 ```java
-public class MemoryManagement {
-    public static void main(String[] args) {
+public class MemoryManagement
+{
+    public static void main(String[] args)
+    {
         int primitiveVariable1 = 10;                  // Primitive -> Stack
         Person personObj = new Person();              // Object -> Heap; ref -> Stack
         String stringLiteral = "24";                  // Literal -> String Pool (in Heap)
@@ -66,7 +71,8 @@ public class MemoryManagement {
         memObj.memoryManagementTest(personObj);
     }
 
-    private void memoryManagementTest(Person personObj) {
+    private void memoryManagementTest(Person personObj)
+    {
         Person personObj2 = personObj;                // Points to SAME Person object
         String stringLiteral2 = "24";                 // Reuses "24" in String Pool
         String stringLiteral3 = new String("24");     // Creates NEW String object in Heap
@@ -101,6 +107,11 @@ public class MemoryManagement {
 * The `main()` stack frame is popped in **LIFO order** (`memObj`, `stringLiteral`, `personObj`, `primitiveVariable1` are removed).
 * The **Stack is now empty**, and all remaining Heap objects (`MemoryManagement`, `Person`, `"24"`) have **no references**—so the **Garbage Collector** deletes them from the Heap.
 
+> once the stack is cleared & all the references are deleted but the objects are in the heap. So that's where garbage collector's work comes.
+  Garbage Collector will delete all the unreferenced Objects from the Heap.
+
+> Garbage Collector runs periodically & JVM controls when to run the garbage collect. Or We can also tell the JVM to run the garbage collector using System.gc() but this doesn't guarantee
+  that GC will run that is why all of this is Kla automatic memory management. The frequency of GC running is directly proportional to how much of the heap memory is currently full.
 ---
 
 ### (d) Types of References in Java
@@ -324,6 +335,7 @@ After Mark & Sweep with Compaction (Sequential Memory):
 * Because of this, application threads are generally **not paused** while GC threads work (*though zero pause is not 100% guaranteed*).
 * **Drawback:** **No memory compaction** happens in CMS.
 
+> CMS skips memory compaction by design because relocating objects safely requires stopping application threads, which directly contradicts CMS's core goal of keeping Stop-The-World (STW) pauses short.
 ---
 
 ### 4. G1 GC (Garbage-First)
