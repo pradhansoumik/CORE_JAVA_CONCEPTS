@@ -1,7 +1,5 @@
 # Core Java: Memory Management & Garbage Collection
 
-> **Source Notes:** Digitized from handwritten pages `JMM_GC_1` – `JMM_GC_13` + integrated **`G1 GC & ZGC.java`** and **`Java+Memory+Management.pdf`** notes.
-
 ---
 
 ## 1. Memory Management Overview

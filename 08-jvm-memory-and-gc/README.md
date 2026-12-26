@@ -20,13 +20,6 @@ Understand how Java source becomes bytecode and running code, how class loading 
 - [Interview questions](interview-questions.md)
 - [Scenario template](../templates/SCENARIO_TEMPLATE.md)
 
-## Reference Sources
-
-1. `CORE_JAVA_CONCEPTS/README.md` defines the JVM, memory, and GC interview scope.
-2. `JAVA_INTERVIEW_PREP_HUB/interview-questions/2025/Interview_Questions_Topic_Wise.txt` contributes stack overflow versus out-of-memory, Java Memory Model, GC, memory leaks, and JVM tuning questions.
-3. `JAVA_NOTES/Core Java Interview Questions.java` contributes class loading, heap/stack/metaspace, CMS versus G1, G1 versus ZGC, memory leaks, and JVM tuning.
-4. `JAVA_NOTES/Memory Management/` contributes class-loader roles, G1/ZGC concepts, and tuning areas.
-
 ## Runnable Example
 
 The example targets JDK 17 and uses standard library APIs.
