@@ -27,8 +27,8 @@ Use **JDK 17** for baseline examples unless a topic explicitly covers a newer re
 | 07 | Java 8 Features: Lambdas, Functional Interfaces, Optional, and Streams | Core | ✅ Done |
 | 08 | JVM, Memory Management, and Garbage Collection | Core | ✅ Done |
 | 09 | Multithreading and Concurrency | Senior focus | [ ] Not started |
-| 10 | Serialization and Deserialization | Further study | [ ] Not started |
-| 11 | Java Reflection API | Further study | [ ] Not started |
+| 10 | Serialization and Deserialization | Further study | ✅ Done |
+| 11 | Java Reflection API | Further study | ⏳ In progress |
 | 12 | Java Annotations | Further study | [ ] Not started |
 | 13 | Java 11, 17, 21, and 25 Features | Core | [ ] Not started |
 
@@ -183,6 +183,7 @@ Use **JDK 17** for baseline examples unless a topic explicitly covers a newer re
 - Reading and invoking members reflectively; accessibility and module boundaries.
 - Runtime annotations with reflection.
 - Legitimate uses, performance/maintainability trade-offs, and risks of bypassing encapsulation.
+- **Study module:** [11-java-reflection-api](11-java-reflection-api/README.md) — concepts, interview questions, and a runnable example.
 
 **Interview checks:** Explain what reflection enables; give a framework-style use case; describe its costs and limitations.
 

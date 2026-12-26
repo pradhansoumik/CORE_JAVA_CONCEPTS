@@ -16,6 +16,7 @@ public class ReturnTypeOverloadingScenario
 
     /**
      * Invalid overload: same method name and parameters; only the return type differs.
+     * CTE - 'getValue()' is already defined in 'ReturnTypeOverloadingScenario'
      */
     // private static String getValue()
     // {
